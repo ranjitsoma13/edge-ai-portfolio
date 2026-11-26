@@ -64,11 +64,11 @@ The device is headless (no desktop) and is managed only over SSH, the way a depl
 | Board | NVIDIA Jetson Orin Nano Developer Kit (8 GB), 128 GB microSD |
 | Camera | Logitech HD Webcam C510 (USB, UVC) |
 | OS | JetPack 7.2 — Jetson Linux R39.2, Ubuntu 24.04, kernel 6.8 |
-| GPU stack | CUDA 13, cuDNN 9.20, TensorRT 11.4 (from JetPack) |
+| GPU stack | CUDA 13, cuDNN 9.20. Engines built with **TensorRT 10.16.1** (PyPI `tensorrt-cu13`); JetPack's TensorRT 11.4 is installed but not used (engineering note 7) |
 | Python | 3.12 in a virtual environment |
 | ML | PyTorch 2.14.1 (CUDA 13.0 build), Ultralytics 8.4, YOLO11n (COCO, 80 classes) |
 
-Exact Python package versions are in [`requirements.txt`](requirements.txt).
+Exact Python package versions are in [`requirements.txt`](requirements.txt). Step-by-step setup from a new board: [docs/week1-setup-guide.md](../docs/week1-setup-guide.md). Problems and fixes: [docs/troubleshooting.md](../docs/troubleshooting.md).
 
 ## How to run
 
@@ -114,7 +114,7 @@ unzip -q coco2017labels.zip && unzip -q val2017.zip -d coco/images && cd -
 NVIDIA's Jetson-specific PyTorch package index only covers JetPack 6. JetPack 7 moves Orin to the standard ARM server (SBSA) CUDA stack, so the official PyTorch `cu130` aarch64 builds install directly. They print *"no published PyTorch CUDA builds support this GPU"*, because they target `sm_80` and newer, not Orin's `sm_87`. Rather than trust or ignore the warning, I checked results numerically. GPU matrix multiply and convolution match the CPU to within 1e-4 (normal TF32 rounding), and `torchvision` GPU operations work. `sm_80` code runs on `sm_87` because of CUDA's binary compatibility within a major architecture. The accuracy results confirm it: PyTorch on the GPU scores 0.390 mAP50-95 on COCO val, in line with the 0.395 Ultralytics publishes for YOLO11n on the full val set.
 
 **2. System Python packages vs. numpy 2.**
-The venv uses `--system-site-packages` so it can import JetPack's TensorRT bindings, which aren't on PyPI for Jetson. The side effect is that Ubuntu's `scipy`, `matplotlib` and `pandas`, built for numpy 1.x, crashed when imported alongside numpy 2. INT8 calibration failed with `numpy.core.multiarray failed to import`. Fix: install numpy-2-compatible versions of those packages inside the venv, which take precedence over the system copies. Nothing system-wide was changed.
+The venv uses `--system-site-packages` so it can see JetPack's system Python packages; it was set up that way to use JetPack's TensorRT (which turned out not to be the one loaded; see note 7). The side effect is that Ubuntu's `scipy`, `matplotlib` and `pandas`, built for numpy 1.x, crashed when imported alongside numpy 2. INT8 calibration failed with `numpy.core.multiarray failed to import`. Fix: install numpy-2-compatible versions of those packages inside the venv, which take precedence over the system copies. Nothing system-wide was changed.
 
 **3. TensorRT engine builds are slow on the device.**
 Building each engine took 15–18 minutes at 25W. The INT8 engine is smaller on disk: 5.6 MB versus 8.8 MB. Engines are specific to the GPU and TensorRT version, so they can't be built once on a PC and copied over. At fleet scale I would build engines once per hardware/software combination in CI on a reference device and ship them as versioned artifacts, rather than build on every device.
@@ -133,6 +133,9 @@ The lesson I took from it: check the instrument before trusting the result, espe
 
 **6. Power modes: the expected bottleneck shift is visible.**
 `nvpmodel` caps CPU and GPU clocks per mode. Going from 25W to MAXN SUPER raises GPU clocks substantially but gives FP16 only 3% more FPS, because the CPU stages dominate. Going down to 15W costs FP16 13% of its throughput, but INT8 at 15W still matches FP16 at 25W. For a product with a fixed frame-rate target, the choice of precision and the choice of power mode should be made together.
+
+**7. Two TensorRT versions on one device, and I almost published the wrong one.**
+JetPack 7.2 ships TensorRT 11.4, and the first version of this README said the engines used it. While writing the setup guide I checked the version actually imported inside the venv: it was **10.16.1**, from PyPI's `tensorrt-cu13` package. Ultralytics most likely installed it automatically during the first engine build. Because it sits inside the venv, it takes precedence over JetPack's copy, and the export log confirms it: *"starting export with TensorRT 10.16.1.11"*. All published TensorRT results use 10.16.1. I pinned it in `requirements.txt` so anyone reproducing the results gets the same version instead of whatever gets auto-installed. Rebuilding with JetPack's 11.4 is a separate experiment. Lesson: record the versions the code actually loads at runtime, not the versions you believe are installed.
 
 ## What I would do at production scale
 

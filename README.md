@@ -16,7 +16,20 @@ Each week is a self-contained folder with its code, measured results on real har
 ## Platform
 
 - **Board:** NVIDIA Jetson Orin Nano Developer Kit (8 GB), headless, managed over SSH
-- **Software:** JetPack 7.2 (Jetson Linux R39, Ubuntu 24.04, CUDA 13, TensorRT 11)
+- **Software:** JetPack 7.2 (Jetson Linux R39, Ubuntu 24.04, CUDA 13); TensorRT 10.16 (PyPI build, pinned)
 - **Camera:** Logitech C510 USB webcam
 
 The weeks build on each other. The week 1 detector becomes the application that is monitored (week 2), deployed (week 3) and hardened (week 6).
+
+## Reproduce it
+
+- [Week 1 setup guide](docs/week1-setup-guide.md): from a new Jetson Orin Nano to the published benchmark results, step by step.
+- [Troubleshooting](docs/troubleshooting.md): every problem hit while building this, with its fix.
+
+If you reproduce the results, on this board or another, open an issue with your `results.md` and JetPack version.
+
+Provided as-is, and tested only on the setup described in each week's README.
+
+## License
+
+[AGPL-3.0](LICENSE), matching [Ultralytics YOLO](https://github.com/ultralytics/ultralytics), which this project uses. Commercial use of YOLO models may need a license from Ultralytics. COCO images are not included; they're downloaded from the COCO project under its own terms.

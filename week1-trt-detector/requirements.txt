@@ -1,12 +1,16 @@
 # Install with:
 #   python3 -m venv --without-pip --system-site-packages .venv
 #   .venv/bin/python -m pip install -r requirements.txt
-# TensorRT (11.4) comes from JetPack's python3-libnvinfer package via --system-site-packages.
+# --system-site-packages lets the venv see JetPack's system Python packages.
+# TensorRT: the published results use the PyPI build pinned below (tensorrt-cu13 10.16.1). It shadows
+# JetPack's TensorRT 11.4 inside the venv. Ultralytics installs it on first export if it's missing,
+# so it is pinned here to keep results reproducible. See docs/troubleshooting.md.
 --extra-index-url https://download.pytorch.org/whl/cu130
 torch==2.14.1+cu130
 torchvision==0.29.1+cu130
 ultralytics==8.4.219
 onnx==1.23.2
+tensorrt-cu13==10.16.1.11
 onnxslim==0.1.99
 numpy==2.5.5
 scipy==1.18.1
