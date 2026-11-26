@@ -27,7 +27,9 @@ Raw data: [`results.json`](results.json), [`results_cpu.json`](results_cpu.json)
 - **After optimization, the bottleneck moves to the CPU.** With TensorRT, pre- and post-processing on the CPU (9–10 ms) take longer than the model itself (5–6 ms). The next gain comes from moving resize and NMS onto the GPU, not from more model optimization.
 - **The GPU matters.** The same PyTorch model on the CPU runs at 2.6 FPS. TensorRT FP16 on the GPU is **23× faster** and uses roughly **13× less energy per frame**.
 
-*Caveat:* COCO128 is a 128-image subset of the COCO training set, so absolute mAP is optimistic. It's used here only to compare precisions against each other. A real deployment needs validation on images from the target site.
+*Caveats:*
+- COCO128 is a 128-image subset of the COCO training set, so absolute mAP is optimistic. It's used here only to compare precisions against each other. A real deployment needs validation on images from the target site.
+- The INT8 engine was **calibrated on the same COCO128 images it was then evaluated on**. That overlap flatters INT8's accuracy, because the quantization ranges were tuned to exactly those images. INT8 still lost 3.4% mAP against FP16, so the decision not to use it stands, and a fair test would likely show a larger gap. Fix: calibrate on a separate set of images from the deployment environment and evaluate on a held-out set.
 
 ## Architecture
 
