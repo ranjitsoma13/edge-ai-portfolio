@@ -1,42 +1,300 @@
 {
   "power_mode": "25W",
+  "idle_power_w": 3.14,
   "device": "0",
   "imgsz": 640,
   "camera_resolution": "1280x720",
   "frames": 300,
+  "repeats": 5,
+  "accuracy_data": "coco_eval.yaml",
   "models": {
     "pytorch": {
-      "fps": 27.5,
-      "inference_ms_mean": 29.0,
-      "inference_ms_p95": 29.47,
-      "preprocess_ms": 1.86,
-      "postprocess_ms": 4.71,
-      "power_w": 3.23,
-      "gpu_load_pct": 0.0,
-      "mAP50_95": 0.5092,
-      "mAP50": 0.6771
+      "repeats": 5,
+      "fps": 28.5,
+      "fps_sd": 0.2,
+      "inference_ms_mean": 28.62,
+      "inference_ms_sd": 0.24,
+      "inference_ms_p95": 29.28,
+      "inference_ms_p99": 32.03,
+      "preprocess_ms": 1.59,
+      "postprocess_ms": 4.14,
+      "power_w": 6.52,
+      "power_w_sd": 0.13,
+      "power_samples_per_run": 100,
+      "energy_mj_per_frame": 228.8,
+      "dynamic_energy_mj_per_frame": 118.6,
+      "gpu_load_pct": 34.6,
+      "tj_max_c": 47.031,
+      "runs": [
+        {
+          "fps": 28.76,
+          "inf": 28.36,
+          "pre": 1.59,
+          "post": 4.1,
+          "power_w": 6.56,
+          "samples": 100,
+          "gpu": 33.88,
+          "tj_max": 46.03
+        },
+        {
+          "fps": 28.41,
+          "inf": 28.71,
+          "pre": 1.6,
+          "post": 4.16,
+          "power_w": 6.45,
+          "samples": 101,
+          "gpu": 36.33,
+          "tj_max": 46.34
+        },
+        {
+          "fps": 28.72,
+          "inf": 28.38,
+          "pre": 1.58,
+          "post": 4.12,
+          "power_w": 6.71,
+          "samples": 100,
+          "gpu": 33,
+          "tj_max": 46.78
+        },
+        {
+          "fps": 28.36,
+          "inf": 28.79,
+          "pre": 1.59,
+          "post": 4.15,
+          "power_w": 6.53,
+          "samples": 101,
+          "gpu": 33.79,
+          "tj_max": 46.97
+        },
+        {
+          "fps": 28.24,
+          "inf": 28.89,
+          "pre": 1.6,
+          "post": 4.19,
+          "power_w": 6.36,
+          "samples": 102,
+          "gpu": 36.21,
+          "tj_max": 47.03
+        }
+      ],
+      "mAP50_95": 0.3904,
+      "mAP50": 0.547
     },
     "fp16": {
-      "fps": 61.1,
-      "inference_ms_mean": 6.0,
-      "inference_ms_p95": 7.39,
-      "preprocess_ms": 2.63,
-      "postprocess_ms": 6.67,
-      "power_w": 6.97,
-      "gpu_load_pct": 30.6,
-      "mAP50_95": 0.5049,
-      "mAP50": 0.6746
+      "repeats": 5,
+      "fps": 63.6,
+      "fps_sd": 0.3,
+      "inference_ms_mean": 5.62,
+      "inference_ms_sd": 0.02,
+      "inference_ms_p95": 5.55,
+      "inference_ms_p99": 14.04,
+      "preprocess_ms": 2.56,
+      "postprocess_ms": 6.46,
+      "power_w": 7.28,
+      "power_w_sd": 0.06,
+      "power_samples_per_run": 45,
+      "energy_mj_per_frame": 114.5,
+      "dynamic_energy_mj_per_frame": 65.1,
+      "gpu_load_pct": 41.2,
+      "tj_max_c": 50.468,
+      "runs": [
+        {
+          "fps": 63.74,
+          "inf": 5.6,
+          "pre": 2.47,
+          "post": 6.52,
+          "power_w": 7.18,
+          "samples": 45,
+          "gpu": 39.87,
+          "tj_max": 50.31
+        },
+        {
+          "fps": 63.07,
+          "inf": 5.6,
+          "pre": 2.62,
+          "post": 6.54,
+          "power_w": 7.27,
+          "samples": 46,
+          "gpu": 41.13,
+          "tj_max": 50.47
+        },
+        {
+          "fps": 63.78,
+          "inf": 5.6,
+          "pre": 2.57,
+          "post": 6.43,
+          "power_w": 7.34,
+          "samples": 46,
+          "gpu": 41.43,
+          "tj_max": 50.41
+        },
+        {
+          "fps": 63.79,
+          "inf": 5.64,
+          "pre": 2.58,
+          "post": 6.39,
+          "power_w": 7.31,
+          "samples": 46,
+          "gpu": 41.78,
+          "tj_max": 50.41
+        },
+        {
+          "fps": 63.64,
+          "inf": 5.64,
+          "pre": 2.58,
+          "post": 6.42,
+          "power_w": 7.31,
+          "samples": 46,
+          "gpu": 41.61,
+          "tj_max": 50.41
+        }
+      ],
+      "mAP50_95": 0.3894,
+      "mAP50": 0.5458
+    },
+    "int8-old": {
+      "repeats": 5,
+      "fps": 74.1,
+      "fps_sd": 1.8,
+      "inference_ms_mean": 4.08,
+      "inference_ms_sd": 0.01,
+      "inference_ms_p95": 4.11,
+      "inference_ms_p99": 9.6,
+      "preprocess_ms": 2.2,
+      "postprocess_ms": 6.21,
+      "power_w": 6.35,
+      "power_w_sd": 0.07,
+      "power_samples_per_run": 39,
+      "energy_mj_per_frame": 85.7,
+      "dynamic_energy_mj_per_frame": 43.3,
+      "gpu_load_pct": 35.5,
+      "tj_max_c": 48.656,
+      "runs": [
+        {
+          "fps": 74.02,
+          "inf": 4.09,
+          "pre": 2.15,
+          "post": 6.24,
+          "power_w": 6.25,
+          "samples": 40,
+          "gpu": 35.95,
+          "tj_max": 48.41
+        },
+        {
+          "fps": 75.09,
+          "inf": 4.08,
+          "pre": 2.15,
+          "post": 6.08,
+          "power_w": 6.38,
+          "samples": 39,
+          "gpu": 35.62,
+          "tj_max": 48.41
+        },
+        {
+          "fps": 75.17,
+          "inf": 4.07,
+          "pre": 2.11,
+          "post": 6.13,
+          "power_w": 6.41,
+          "samples": 39,
+          "gpu": 35.64,
+          "tj_max": 48.62
+        },
+        {
+          "fps": 75.12,
+          "inf": 4.08,
+          "pre": 2.12,
+          "post": 6.1,
+          "power_w": 6.41,
+          "samples": 39,
+          "gpu": 36.23,
+          "tj_max": 48.66
+        },
+        {
+          "fps": 70.91,
+          "inf": 4.07,
+          "pre": 2.47,
+          "post": 6.48,
+          "power_w": 6.3,
+          "samples": 41,
+          "gpu": 33.83,
+          "tj_max": 48.5
+        }
+      ],
+      "mAP50_95": 0.3789,
+      "mAP50": 0.5364
     },
     "int8": {
-      "fps": 61.1,
-      "inference_ms_mean": 5.25,
-      "inference_ms_p95": 10.82,
-      "preprocess_ms": 3.53,
-      "postprocess_ms": 6.43,
-      "power_w": 7.71,
-      "gpu_load_pct": 42.1,
-      "mAP50_95": 0.4875,
-      "mAP50": 0.6556
+      "repeats": 5,
+      "fps": 70.8,
+      "fps_sd": 0.2,
+      "inference_ms_mean": 4.03,
+      "inference_ms_sd": 0.01,
+      "inference_ms_p95": 3.91,
+      "inference_ms_p99": 10.42,
+      "preprocess_ms": 2.6,
+      "postprocess_ms": 6.41,
+      "power_w": 6.25,
+      "power_w_sd": 0.05,
+      "power_samples_per_run": 41,
+      "energy_mj_per_frame": 88.3,
+      "dynamic_energy_mj_per_frame": 43.9,
+      "gpu_load_pct": 34.6,
+      "tj_max_c": 47.156,
+      "runs": [
+        {
+          "fps": 70.57,
+          "inf": 4.02,
+          "pre": 2.59,
+          "post": 6.46,
+          "power_w": 6.16,
+          "samples": 41,
+          "gpu": 34.76,
+          "tj_max": 46.88
+        },
+        {
+          "fps": 70.78,
+          "inf": 4.03,
+          "pre": 2.61,
+          "post": 6.41,
+          "power_w": 6.26,
+          "samples": 41,
+          "gpu": 34.68,
+          "tj_max": 46.94
+        },
+        {
+          "fps": 70.96,
+          "inf": 4.03,
+          "pre": 2.61,
+          "post": 6.38,
+          "power_w": 6.27,
+          "samples": 41,
+          "gpu": 34.29,
+          "tj_max": 47.06
+        },
+        {
+          "fps": 71.02,
+          "inf": 4.03,
+          "pre": 2.6,
+          "post": 6.38,
+          "power_w": 6.27,
+          "samples": 41,
+          "gpu": 34.39,
+          "tj_max": 47.12
+        },
+        {
+          "fps": 70.88,
+          "inf": 4.01,
+          "pre": 2.59,
+          "post": 6.43,
+          "power_w": 6.28,
+          "samples": 41,
+          "gpu": 34.63,
+          "tj_max": 47.16
+        }
+      ],
+      "mAP50_95": 0.3748,
+      "mAP50": 0.5316
     }
   }
 }

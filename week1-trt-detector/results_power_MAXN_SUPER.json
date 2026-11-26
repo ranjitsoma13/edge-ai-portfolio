@@ -1,0 +1,152 @@
+{
+  "power_mode": "MAXN_SUPER",
+  "idle_power_w": 3.17,
+  "device": "0",
+  "imgsz": 640,
+  "camera_resolution": "1280x720",
+  "frames": 300,
+  "repeats": 5,
+  "accuracy_data": null,
+  "models": {
+    "fp16": {
+      "repeats": 5,
+      "fps": 65.4,
+      "fps_sd": 0.2,
+      "inference_ms_mean": 5.3,
+      "inference_ms_sd": 0.03,
+      "inference_ms_p95": 5.33,
+      "inference_ms_p99": 14.06,
+      "preprocess_ms": 2.53,
+      "postprocess_ms": 6.41,
+      "power_w": 7.7,
+      "power_w_sd": 0.06,
+      "power_samples_per_run": 44,
+      "energy_mj_per_frame": 117.7,
+      "dynamic_energy_mj_per_frame": 69.3,
+      "gpu_load_pct": 40.0,
+      "tj_max_c": 47.187,
+      "runs": [
+        {
+          "fps": 65.44,
+          "inf": 5.27,
+          "pre": 2.52,
+          "post": 6.44,
+          "power_w": 7.6,
+          "samples": 45,
+          "gpu": 39.96,
+          "tj_max": 46.0
+        },
+        {
+          "fps": 65.44,
+          "inf": 5.28,
+          "pre": 2.52,
+          "post": 6.42,
+          "power_w": 7.73,
+          "samples": 45,
+          "gpu": 40.67,
+          "tj_max": 46.38
+        },
+        {
+          "fps": 65.62,
+          "inf": 5.27,
+          "pre": 2.52,
+          "post": 6.4,
+          "power_w": 7.73,
+          "samples": 44,
+          "gpu": 39.93,
+          "tj_max": 46.66
+        },
+        {
+          "fps": 65.3,
+          "inf": 5.32,
+          "pre": 2.54,
+          "post": 6.4,
+          "power_w": 7.72,
+          "samples": 45,
+          "gpu": 39.8,
+          "tj_max": 46.91
+        },
+        {
+          "fps": 65.22,
+          "inf": 5.34,
+          "pre": 2.56,
+          "post": 6.39,
+          "power_w": 7.73,
+          "samples": 45,
+          "gpu": 39.42,
+          "tj_max": 47.19
+        }
+      ]
+    },
+    "int8": {
+      "repeats": 5,
+      "fps": 74.7,
+      "fps_sd": 3.5,
+      "inference_ms_mean": 3.8,
+      "inference_ms_sd": 0.01,
+      "inference_ms_p95": 3.71,
+      "inference_ms_p99": 9.54,
+      "preprocess_ms": 2.42,
+      "postprocess_ms": 6.18,
+      "power_w": 6.7,
+      "power_w_sd": 0.07,
+      "power_samples_per_run": 36,
+      "energy_mj_per_frame": 89.7,
+      "dynamic_energy_mj_per_frame": 47.3,
+      "gpu_load_pct": 33.6,
+      "tj_max_c": 47.281,
+      "runs": [
+        {
+          "fps": 80.44,
+          "inf": 3.81,
+          "pre": 2.01,
+          "post": 5.67,
+          "power_w": 6.81,
+          "samples": 36,
+          "gpu": 34.28,
+          "tj_max": 47.06
+        },
+        {
+          "fps": 75.52,
+          "inf": 3.82,
+          "pre": 2.4,
+          "post": 6.02,
+          "power_w": 6.75,
+          "samples": 39,
+          "gpu": 34.26,
+          "tj_max": 47.12
+        },
+        {
+          "fps": 72.47,
+          "inf": 3.79,
+          "pre": 2.55,
+          "post": 6.4,
+          "power_w": 6.66,
+          "samples": 40,
+          "gpu": 32.8,
+          "tj_max": 47.19
+        },
+        {
+          "fps": 72.45,
+          "inf": 3.8,
+          "pre": 2.55,
+          "post": 6.4,
+          "power_w": 6.65,
+          "samples": 40,
+          "gpu": 33.17,
+          "tj_max": 47.19
+        },
+        {
+          "fps": 72.42,
+          "inf": 3.8,
+          "pre": 2.56,
+          "post": 6.4,
+          "power_w": 6.65,
+          "samples": 40,
+          "gpu": 33.5,
+          "tj_max": 47.28
+        }
+      ]
+    }
+  }
+}

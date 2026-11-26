@@ -1,18 +1,52 @@
 {
   "power_mode": "25W",
+  "idle_power_w": 3.11,
   "device": "cpu",
   "imgsz": 640,
   "camera_resolution": "1280x720",
   "frames": 300,
+  "repeats": 2,
+  "accuracy_data": null,
   "models": {
     "pytorch-cpu": {
+      "repeats": 2,
       "fps": 2.6,
-      "inference_ms_mean": 380.35,
-      "inference_ms_p95": 385.8,
-      "preprocess_ms": 2.81,
-      "postprocess_ms": 2.85,
-      "power_w": 3.83,
-      "gpu_load_pct": 0.0
+      "fps_sd": 0.0,
+      "inference_ms_mean": 377.06,
+      "inference_ms_sd": 0.28,
+      "inference_ms_p95": 385.86,
+      "inference_ms_p99": 396.42,
+      "preprocess_ms": 2.51,
+      "postprocess_ms": 2.78,
+      "power_w": 4.36,
+      "power_w_sd": 0.0,
+      "power_samples_per_run": 1084,
+      "energy_mj_per_frame": 1676.9,
+      "dynamic_energy_mj_per_frame": 480.8,
+      "gpu_load_pct": 0,
+      "tj_max_c": 44.937,
+      "runs": [
+        {
+          "fps": 2.61,
+          "inf": 376.86,
+          "pre": 2.5,
+          "post": 2.79,
+          "power_w": 4.37,
+          "samples": 1084,
+          "gpu": 0,
+          "tj_max": 44.94
+        },
+        {
+          "fps": 2.61,
+          "inf": 377.26,
+          "pre": 2.51,
+          "post": 2.78,
+          "power_w": 4.36,
+          "samples": 1085,
+          "gpu": 0,
+          "tj_max": 44.88
+        }
+      ]
     }
   }
 }

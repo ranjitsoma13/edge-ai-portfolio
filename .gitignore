@@ -8,3 +8,5 @@ __pycache__/
 *.cache
 datasets/
 runs/
+coco_calib.yaml
+coco_eval.yaml
