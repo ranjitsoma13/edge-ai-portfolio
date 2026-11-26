@@ -75,15 +75,15 @@ def grab_frames(cam, n, width, height):
     return frames
 
 
-def bench_model(path, frames, imgsz, warmup=20):
+def bench_model(path, frames, imgsz, device, warmup=20):
     model = YOLO(path, task="detect")
     for f in frames[:warmup]:
-        model.predict(f, imgsz=imgsz, verbose=False)
+        model.predict(f, imgsz=imgsz, device=device, verbose=False)
     pre, inf, post = [], [], []
     with PowerSampler() as pw:
         t0 = time.perf_counter()
         for f in frames:
-            r = model.predict(f, imgsz=imgsz, verbose=False)[0]
+            r = model.predict(f, imgsz=imgsz, device=device, verbose=False)[0]
             pre.append(r.speed["preprocess"])
             inf.append(r.speed["inference"])
             post.append(r.speed["postprocess"])
@@ -100,8 +100,8 @@ def bench_model(path, frames, imgsz, warmup=20):
     }
 
 
-def accuracy(path, imgsz):
-    m = YOLO(path, task="detect").val(data="coco128.yaml", imgsz=imgsz, batch=1,
+def accuracy(path, imgsz, device):
+    m = YOLO(path, task="detect").val(data="coco128.yaml", imgsz=imgsz, batch=1, device=device,
                                       verbose=False, plots=False)
     return round(float(m.box.map), 4), round(float(m.box.map50), 4)
 
@@ -115,7 +115,10 @@ def main():
     ap.add_argument("--imgsz", type=int, default=640)
     ap.add_argument("--width", type=int, default=1280)
     ap.add_argument("--height", type=int, default=720)
+    ap.add_argument("--device", default="0",
+                    help="'0' = GPU, 'cpu' = CPU. Set explicitly: Ultralytics may not pick the Orin GPU by itself.")
     ap.add_argument("--no-accuracy", action="store_true")
+    ap.add_argument("--out", default="results", help="output file stem (writes .json and .md)")
     args = ap.parse_args()
 
     power_mode = None
@@ -127,18 +130,19 @@ def main():
     frames = grab_frames(args.cam, args.frames, args.width, args.height)
     h, w = frames[0].shape[:2]
 
-    results = {"power_mode": power_mode, "imgsz": args.imgsz,
+    results = {"power_mode": power_mode, "device": args.device, "imgsz": args.imgsz,
                "camera_resolution": f"{w}x{h}", "frames": len(frames), "models": {}}
     for item in args.models:
         label, path = item.split("=", 1)
         print(f"\n== {label}: {path}")
-        r = bench_model(path, frames, args.imgsz)
+        r = bench_model(path, frames, args.imgsz, args.device)
         if not args.no_accuracy:
-            r["mAP50_95"], r["mAP50"] = accuracy(path, args.imgsz)
+            r["mAP50_95"], r["mAP50"] = accuracy(path, args.imgsz, args.device)
         results["models"][label] = r
         print(json.dumps(r, indent=2))
 
-    Path("results.json").write_text(json.dumps(results, indent=2))
+    out = Path(args.out)
+    out.with_suffix(".json").write_text(json.dumps(results, indent=2))
 
     cols = ["fps", "inference_ms_mean", "inference_ms_p95", "preprocess_ms",
             "postprocess_ms", "power_w", "gpu_load_pct", "mAP50_95", "mAP50"]
@@ -147,7 +151,7 @@ def main():
              "|---" * (len(cols) + 1) + "|"]
     for label, r in results["models"].items():
         lines.append(f"| {label} | " + " | ".join(str(r.get(c, "")) for c in cols) + " |")
-    Path("results.md").write_text("\n".join(lines) + "\n")
+    out.with_suffix(".md").write_text("\n".join(lines) + "\n")
     print("\n" + "\n".join(lines))
 
 

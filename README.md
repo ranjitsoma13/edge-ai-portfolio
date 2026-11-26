@@ -6,7 +6,7 @@ Each week is a self-contained folder with its code, measured results on real har
 
 | Week | Project | Focus | Status |
 |---|---|---|---|
-| 1 | [Real-time detection with TensorRT](week1-trt-detector/) | Model optimization: FP16/INT8, latency, power, accuracy | In progress |
+| 1 | [Real-time detection with TensorRT](week1-trt-detector/) | Model optimization: FP16/INT8, latency, power, accuracy | Done: 2.2× end-to-end, 4.8× inference vs. PyTorch |
 | 2 | Edge-to-cloud monitoring | MQTT telemetry, dashboards, offline buffering | Planned |
 | 3 | Containers and OTA updates | CI/CD, Docker on Jetson, health-checked rollback | Planned |
 | 4 | Offline voice assistant | On-device speech-to-text → LLM → text-to-speech within 8 GB | Planned |

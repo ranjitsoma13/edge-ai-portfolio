@@ -10,14 +10,24 @@ A live camera feed runs through a YOLO11n object detector on an NVIDIA Jetson Or
 > Power mode: **25W** (default). Power is total board power, read from `jtop`.
 
 <!-- RESULTS:START -->
-| Model | FPS (end-to-end) | Inference mean (ms) | Inference p95 (ms) | Board power (W) | GPU load (%) | mAP50-95 | mAP50 |
-|---|---|---|---|---|---|---|---|
-| PyTorch FP32 | _pending_ | | | | | | |
-| TensorRT FP16 | _pending_ | | | | | | |
-| TensorRT INT8 | _pending_ | | | | | | |
+| Model | Device | FPS (end-to-end) | Inference mean (ms) | Inference p95 (ms) | Pre + post (ms) | Board power (W) | Energy / frame (mJ) | mAP50-95 | mAP50 |
+|---|---|---|---|---|---|---|---|---|---|
+| PyTorch FP32 | CPU (6× Arm A78AE) | 2.6 | 380.4 | 385.8 | 5.7 | 3.8 | ~1,470 | 0.509 | 0.677 |
+| PyTorch FP32 | GPU | 27.5 | 29.0 | 29.5 | 6.6 | 3.2 ⚠️ | ⚠️ | 0.509 | 0.677 |
+| **TensorRT FP16** | GPU | **61.1** | **6.0** | **7.4** | 9.3 | 7.0 | **~114** | **0.505** | **0.675** |
+| TensorRT INT8 | GPU | 61.1 | 5.3 | 10.8 | 10.0 | 7.7 | ~126 | 0.488 | 0.656 |
 <!-- RESULTS:END -->
 
-**Takeaways:** _to be written after the benchmark: speed-up vs. PyTorch, accuracy cost of INT8, energy per frame._
+Raw data: [`results.json`](results.json), [`results_cpu.json`](results_cpu.json). ⚠️ The PyTorch-GPU power reading is not trustworthy; see engineering note 5.
+
+**Takeaways**
+
+- **TensorRT FP16 is the right choice for this model.** Inference is **4.8× faster** than PyTorch on the GPU (29.0 → 6.0 ms) and end-to-end throughput is **2.2× higher** (27.5 → 61 FPS). Accuracy drops by under 1% (mAP50-95 0.509 → 0.505).
+- **INT8 doesn't pay off here.** The model runs 12% faster (6.0 → 5.3 ms), but end-to-end FPS doesn't change, worst-case latency is worse (p95 10.8 vs. 7.4 ms), energy per frame is ~10% *higher*, and accuracy is 3.4% lower than FP16. YOLO11n is too small for INT8's compute savings to matter.
+- **After optimization, the bottleneck moves to the CPU.** With TensorRT, pre- and post-processing on the CPU (9–10 ms) take longer than the model itself (5–6 ms). The next gain comes from moving resize and NMS onto the GPU, not from more model optimization.
+- **The GPU matters.** The same PyTorch model on the CPU runs at 2.6 FPS. TensorRT FP16 on the GPU is **23× faster** and uses roughly **13× less energy per frame**.
+
+*Caveat:* COCO128 is a 128-image subset of the COCO training set, so absolute mAP is optimistic. It's used here only to compare precisions against each other. A real deployment needs validation on images from the target site.
 
 ## Architecture
 
@@ -59,11 +69,12 @@ cd week1-trt-detector
 # 1. Export YOLO11n to TensorRT (downloads yolo11n.pt and COCO128 on first run)
 ../.venv/bin/python export.py --model yolo11n.pt          # builds FP16 and INT8 engines
 
-# 2. Benchmark all three versions -> results.md / results.json
-../.venv/bin/python bench.py --models pytorch=yolo11n.pt fp16=yolo11n_fp16.engine int8=yolo11n_int8.engine
+# 2. Benchmark on the GPU -> results.md / results.json, plus a CPU baseline
+../.venv/bin/python bench.py --device 0 --models pytorch=yolo11n.pt fp16=yolo11n_fp16.engine int8=yolo11n_int8.engine
+../.venv/bin/python bench.py --device cpu --no-accuracy --models pytorch-cpu=yolo11n.pt --out results_cpu
 
 # 3. Live view: open http://<jetson-hostname>.local:8080 in a browser
-../.venv/bin/python stream.py --model yolo11n_int8.engine
+../.venv/bin/python stream.py --model yolo11n_fp16.engine
 ```
 
 | File | What it does |
@@ -81,10 +92,17 @@ NVIDIA's Jetson-specific PyTorch package index only covers JetPack 6. JetPack 7 
 The venv uses `--system-site-packages` so it can import JetPack's TensorRT bindings, which aren't on PyPI for Jetson. The side effect is that Ubuntu's `scipy`, `matplotlib` and `pandas`, built for numpy 1.x, crashed when imported alongside numpy 2. INT8 calibration failed with `numpy.core.multiarray failed to import`. Fix: install numpy-2-compatible versions of those packages inside the venv, which take precedence over the system copies. Nothing system-wide was changed.
 
 **3. TensorRT engine builds are slow on the device.**
-Building the FP16 engine took about 18 minutes at 25W, and INT8 takes longer because it runs calibration. Engines are specific to the GPU and TensorRT version, so they can't be built once on a PC and copied over. At fleet scale I would build engines once per hardware/software combination in CI on a reference device and ship them as versioned artifacts, rather than build on every device.
+Building each engine took 15–18 minutes at 25W (FP16 about 18 min, INT8 about 15 min including calibration). The INT8 engine is smaller on disk: 5.6 MB versus 8.5 MB. Engines are specific to the GPU and TensorRT version, so they can't be built once on a PC and copied over. At fleet scale I would build engines once per hardware/software combination in CI on a reference device and ship them as versioned artifacts, rather than build on every device.
 
 **4. Headless by design.**
 The desktop is disabled, which freed about 400 MB of RAM (937 → 545 MB used at idle). Output goes over HTTP instead of a local window. MJPEG was chosen for simplicity: it needs no extra dependencies and works in any browser. For production I'd use H.264 over RTSP or WebRTC with the Jetson's hardware encoder, to cut network bandwidth and CPU load.
+
+**5. Sanity-checking the benchmark itself.**
+The PyTorch-GPU row showed ~0% GPU load and lower board power than idle, which is physically implausible for a GPU workload. Two checks:
+- *Is PyTorch really on the GPU?* Yes. The same model forced onto the CPU takes 380 ms per frame versus 29 ms. `bench.py` now takes an explicit `--device` and records it in the results, so the device is never left to framework defaults.
+- *Why the odd power reading?* `jtop` is sampled from a thread inside the benchmark process. During the PyTorch run, Python-heavy eager execution likely starves that thread, so the few samples it gets come from idle moments. TensorRT runs mostly in native code, so its readings look consistent.
+
+I report the PyTorch-GPU power as unreliable rather than publish a misleading energy number. The fix is to sample power from a separate process (`tegrastats`) synchronized to the run.
 
 ## What I would do at production scale
 

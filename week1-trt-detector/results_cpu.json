@@ -1,0 +1,18 @@
+{
+  "power_mode": "25W",
+  "device": "cpu",
+  "imgsz": 640,
+  "camera_resolution": "1280x720",
+  "frames": 300,
+  "models": {
+    "pytorch-cpu": {
+      "fps": 2.6,
+      "inference_ms_mean": 380.35,
+      "inference_ms_p95": 385.8,
+      "preprocess_ms": 2.81,
+      "postprocess_ms": 2.85,
+      "power_w": 3.83,
+      "gpu_load_pct": 0.0
+    }
+  }
+}

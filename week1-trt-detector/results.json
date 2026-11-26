@@ -1,0 +1,42 @@
+{
+  "power_mode": "25W",
+  "device": "0",
+  "imgsz": 640,
+  "camera_resolution": "1280x720",
+  "frames": 300,
+  "models": {
+    "pytorch": {
+      "fps": 27.5,
+      "inference_ms_mean": 29.0,
+      "inference_ms_p95": 29.47,
+      "preprocess_ms": 1.86,
+      "postprocess_ms": 4.71,
+      "power_w": 3.23,
+      "gpu_load_pct": 0.0,
+      "mAP50_95": 0.5092,
+      "mAP50": 0.6771
+    },
+    "fp16": {
+      "fps": 61.1,
+      "inference_ms_mean": 6.0,
+      "inference_ms_p95": 7.39,
+      "preprocess_ms": 2.63,
+      "postprocess_ms": 6.67,
+      "power_w": 6.97,
+      "gpu_load_pct": 30.6,
+      "mAP50_95": 0.5049,
+      "mAP50": 0.6746
+    },
+    "int8": {
+      "fps": 61.1,
+      "inference_ms_mean": 5.25,
+      "inference_ms_p95": 10.82,
+      "preprocess_ms": 3.53,
+      "postprocess_ms": 6.43,
+      "power_w": 7.71,
+      "gpu_load_pct": 42.1,
+      "mAP50_95": 0.4875,
+      "mAP50": 0.6556
+    }
+  }
+}
