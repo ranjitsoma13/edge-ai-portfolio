@@ -1,0 +1,10 @@
+# Python environment
+.venv/
+__pycache__/
+# Large model and data files (re-created by the scripts)
+*.pt
+*.onnx
+*.engine
+*.cache
+datasets/
+runs/
