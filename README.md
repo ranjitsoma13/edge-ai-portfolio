@@ -1,0 +1,22 @@
+# Edge AI Portfolio — NVIDIA Jetson Orin Nano
+
+A six-week, hands-on series building one edge-AI product end to end on an NVIDIA Jetson Orin Nano: from an optimized vision model to monitoring, over-the-air updates, voice AI, robotics middleware and security hardening.
+
+Each week is a self-contained folder with its code, measured results on real hardware, and notes on the engineering trade-offs.
+
+| Week | Project | Focus | Status |
+|---|---|---|---|
+| 1 | [Real-time detection with TensorRT](week1-trt-detector/) | Model optimization: FP16/INT8, latency, power, accuracy | In progress |
+| 2 | Edge-to-cloud monitoring | MQTT telemetry, dashboards, offline buffering | Planned |
+| 3 | Containers and OTA updates | CI/CD, Docker on Jetson, health-checked rollback | Planned |
+| 4 | Offline voice assistant | On-device speech-to-text → LLM → text-to-speech within 8 GB | Planned |
+| 5 | ROS 2 sensor fusion | Camera + IMU, real-time constraints | Planned |
+| 6 | Security hardening | SBOM, signed containers, threat model | Planned |
+
+## Platform
+
+- **Board:** NVIDIA Jetson Orin Nano Developer Kit (8 GB), headless, managed over SSH
+- **Software:** JetPack 7.2 (Jetson Linux R39, Ubuntu 24.04, CUDA 13, TensorRT 11)
+- **Camera:** Logitech C510 USB webcam
+
+The weeks build on each other. The week 1 detector becomes the application that is monitored (week 2), deployed (week 3) and hardened (week 6).
