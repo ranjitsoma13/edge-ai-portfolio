@@ -10,3 +10,7 @@ datasets/
 runs/
 coco_calib.yaml
 coco_eval.yaml
+# Week 2: generated or machine-specific
+week2-monitoring/clip.mp4
+week2-monitoring/overhead_runs*/
+week2-monitoring/stack/.env

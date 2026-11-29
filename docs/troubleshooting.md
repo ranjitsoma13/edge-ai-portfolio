@@ -58,6 +58,8 @@ setsid nohup <command> > /tmp/job.log 2>&1 < /dev/null &
 pkill -f "[s]tream.py"
 ```
 
+The trick only works if the plain name doesn't appear anywhere else in the same command. `pkill -f "[d]etect.py"; python detect.py ...` sent over SSH as one command still kills its own session, because the second part contains `detect.py`. Run them as separate commands.
+
 ## CUDA and Python environment
 
 ### `nvcc: command not found`
@@ -155,3 +157,46 @@ Check these, in order:
 ### `power_sweep.sh` asks for a password
 
 Changing the power mode with `nvpmodel` needs `sudo`. The script asks once at the start and restores your original mode at the end, even if it fails partway.
+
+## Week 2: monitoring stack
+
+### `docker ps`: "failed to connect to the docker API … docker.sock: no such file"
+
+**Symptom:** the `docker` command exists, but the Docker engine doesn't. `dpkg -l docker-ce` shows `rc` (removed) instead of `ii`, and `systemctl status docker` says the unit can't be found.
+**Cause:** JetPack 7 installs Docker on first boot with a one-time service, `nv-install-docker`. Its script starts by removing any existing Docker packages. If the Jetson reboots before the service cleans itself up, it runs again; on this board the second run removed the engine it had just installed, and then stopped. `/var/log/apt/history.log` shows both runs.
+**Fix:**
+
+```bash
+sudo apt-get install -y docker-ce && sudo systemctl enable --now docker
+```
+
+Check that `systemctl is-enabled nv-install-docker` says `disabled`, so it can't run a third time.
+
+### `apt` suggests `sudo apt autoremove`, listing `initramfs-tools` and `linux-base`
+
+**Don't run it.** On this JetPack install, apt marks packages the system needs to boot as unused. Leave autoremove alone.
+
+### `docker compose up` stalls while downloading images
+
+**Symptom:** after many minutes only some images have arrived and nothing is moving, although the Jetson's internet connection works.
+**Fix:** stop it (`Ctrl+C`, or `pkill -f "[d]ocker compose up"`), pull the images one at a time, then start again:
+
+```bash
+cd week2-monitoring/stack
+for i in $(docker compose config --images); do docker pull "$i"; done
+docker compose up -d
+```
+
+The images total about 2.5 GB (Grafana 1.4 GB, Telegraf 760 MB).
+
+### Grafana shows the device as "Offline"
+
+That's correct whenever `detect.py` isn't running: when it stops it sends "offline", and if it dies without stopping cleanly the broker sends it on its behalf about 15 seconds later (the MQTT "last will"). Start the detector, or check the service: `systemctl status edge-detector`.
+
+### Grafana login: what's the password?
+
+`setup.sh` generated a random one on first run. On the Jetson: `cat week2-monitoring/stack/.env`. The user is `admin`.
+
+### A panel is empty, but Prometheus has the data
+
+Check the time range (top right) and the **Device** selector. Panels showing per-second rates need 30 seconds of data before they draw anything.

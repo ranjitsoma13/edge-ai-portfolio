@@ -1,0 +1,340 @@
+{
+  "conditions": {
+    "baseline": {
+      "fps": [
+        70.694,
+        0.5965567869029745
+      ],
+      "fps_window_min": [
+        60.67,
+        2.13127895874754
+      ],
+      "power_w": [
+        8.042786440677967,
+        0.058156388779520875
+      ],
+      "cpu_load_pct": [
+        12.05310734463277,
+        0.1889004827523027
+      ],
+      "gpu_load_pct": [
+        36.36610169491525,
+        0.8566115780072011
+      ],
+      "ram_used_mb": [
+        2375.057627118644,
+        14.886063500027785
+      ],
+      "tj_temp_c": [
+        51.139677966101694,
+        0.6009961815410704
+      ],
+      "n": 5
+    },
+    "stack": {
+      "fps": [
+        71.198,
+        0.9379072448808528
+      ],
+      "fps_window_min": [
+        61.298,
+        2.906126287689508
+      ],
+      "power_w": [
+        8.095905084745763,
+        0.07169526245057575
+      ],
+      "cpu_load_pct": [
+        13.047457627118645,
+        0.14653095407377703
+      ],
+      "gpu_load_pct": [
+        35.983050847457626,
+        0.7200896876694233
+      ],
+      "ram_used_mb": [
+        2828.7152542372883,
+        22.222767453172747
+      ],
+      "tj_temp_c": [
+        50.45947457627119,
+        0.09589243276351106
+      ],
+      "n": 5
+    },
+    "full": {
+      "fps": [
+        70.812,
+        0.4878216887347242
+      ],
+      "fps_window_min": [
+        59.74,
+        1.5623699945915495
+      ],
+      "power_w": [
+        8.102728813559322,
+        0.04923419284882638
+      ],
+      "cpu_load_pct": [
+        13.417514124293785,
+        0.19028941369891866
+      ],
+      "gpu_load_pct": [
+        33.383050847457625,
+        3.688370817523781
+      ],
+      "ram_used_mb": [
+        2928.1254237288135,
+        23.791776634996893
+      ],
+      "tj_temp_c": [
+        51.645779661016945,
+        0.12341787549138172
+      ],
+      "n": 5
+    }
+  },
+  "containers": {
+    "grafana": {
+      "mem_mib": 413.96,
+      "cpu_pct": 7.76
+    },
+    "prometheus": {
+      "mem_mib": 57.172,
+      "cpu_pct": 2.762
+    },
+    "telegraf": {
+      "mem_mib": 72.098,
+      "cpu_pct": 1.41
+    },
+    "mosquitto": {
+      "mem_mib": 1.756,
+      "cpu_pct": 0.3
+    }
+  },
+  "prometheus_samples": [
+    30,
+    30,
+    30,
+    29,
+    30
+  ],
+  "runs": {
+    "baseline": [
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": false,
+        "seconds": 60.0,
+        "frames": 4287,
+        "fps": 71.45,
+        "fps_window_min": 61.66,
+        "power_w": 8.094932203389831,
+        "cpu_load_pct": 12.124293785310735,
+        "gpu_load_pct": 37.49152542372882,
+        "ram_used_mb": 2367.830508474576,
+        "tj_temp_c": 50.088135593220336
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": false,
+        "seconds": 60.0,
+        "frames": 4192,
+        "fps": 69.86,
+        "fps_window_min": 57.98,
+        "power_w": 7.964169491525423,
+        "cpu_load_pct": 11.8954802259887,
+        "gpu_load_pct": 35.101694915254235,
+        "ram_used_mb": 2358.762711864407,
+        "tj_temp_c": 51.364000000000004
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": false,
+        "seconds": 60.0,
+        "frames": 4252,
+        "fps": 70.86,
+        "fps_window_min": 62.73,
+        "power_w": 8.07106779661017,
+        "cpu_load_pct": 12.220338983050848,
+        "gpu_load_pct": 36.59322033898305,
+        "ram_used_mb": 2370.6610169491523,
+        "tj_temp_c": 51.59759322033898
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": false,
+        "seconds": 60.0,
+        "frames": 4254,
+        "fps": 70.9,
+        "fps_window_min": 58.81,
+        "power_w": 8.085627118644068,
+        "cpu_load_pct": 12.214689265536723,
+        "gpu_load_pct": 36.23728813559322,
+        "ram_used_mb": 2380.084745762712,
+        "tj_temp_c": 51.25069491525424
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": false,
+        "seconds": 60.0,
+        "frames": 4224,
+        "fps": 70.4,
+        "fps_window_min": 62.17,
+        "power_w": 7.998135593220339,
+        "cpu_load_pct": 11.810734463276837,
+        "gpu_load_pct": 36.40677966101695,
+        "ram_used_mb": 2397.9491525423728,
+        "tj_temp_c": 51.39796610169491
+      }
+    ],
+    "stack": [
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": false,
+        "seconds": 60.0,
+        "frames": 4288,
+        "fps": 71.45,
+        "fps_window_min": 59.65,
+        "power_w": 8.111796610169492,
+        "cpu_load_pct": 13.101694915254237,
+        "gpu_load_pct": 35.49152542372882,
+        "ram_used_mb": 2792.593220338983,
+        "tj_temp_c": 50.50594915254238
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": false,
+        "seconds": 60.0,
+        "frames": 4305,
+        "fps": 71.74,
+        "fps_window_min": 63.47,
+        "power_w": 8.105050847457626,
+        "cpu_load_pct": 13.158192090395481,
+        "gpu_load_pct": 36.25423728813559,
+        "ram_used_mb": 2825.423728813559,
+        "tj_temp_c": 50.48157627118644
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": false,
+        "seconds": 60.0,
+        "frames": 4173,
+        "fps": 69.54,
+        "fps_window_min": 58.27,
+        "power_w": 7.972050847457627,
+        "cpu_load_pct": 12.810734463276837,
+        "gpu_load_pct": 37.016949152542374,
+        "ram_used_mb": 2836.2542372881358,
+        "tj_temp_c": 50.313762711864406
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": false,
+        "seconds": 60.0,
+        "frames": 4290,
+        "fps": 71.49,
+        "fps_window_min": 59.9,
+        "power_w": 8.14422033898305,
+        "cpu_load_pct": 13.161016949152541,
+        "gpu_load_pct": 36.0,
+        "ram_used_mb": 2851.5423728813557,
+        "tj_temp_c": 50.427593220338984
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": false,
+        "seconds": 60.0,
+        "frames": 4307,
+        "fps": 71.77,
+        "fps_window_min": 65.2,
+        "power_w": 8.146406779661017,
+        "cpu_load_pct": 13.005649717514125,
+        "gpu_load_pct": 35.152542372881356,
+        "ram_used_mb": 2837.762711864407,
+        "tj_temp_c": 50.56849152542373
+      }
+    ],
+    "full": [
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": true,
+        "seconds": 60.0,
+        "frames": 4261,
+        "fps": 71.02,
+        "fps_window_min": 60.42,
+        "power_w": 8.107559322033898,
+        "cpu_load_pct": 13.443502824858756,
+        "gpu_load_pct": 31.338983050847457,
+        "ram_used_mb": 2897.677966101695,
+        "tj_temp_c": 51.76072881355932
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": true,
+        "seconds": 60.0,
+        "frames": 4270,
+        "fps": 71.15,
+        "fps_window_min": 59.34,
+        "power_w": 8.106881355932202,
+        "cpu_load_pct": 13.497175141242938,
+        "gpu_load_pct": 35.813559322033896,
+        "ram_used_mb": 2908.864406779661,
+        "tj_temp_c": 51.65584745762712
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": true,
+        "seconds": 60.0,
+        "frames": 4199,
+        "fps": 69.98,
+        "fps_window_min": 57.6,
+        "power_w": 8.022440677966102,
+        "cpu_load_pct": 13.084745762711865,
+        "gpu_load_pct": 31.45762711864407,
+        "ram_used_mb": 2937.7796610169494,
+        "tj_temp_c": 51.46937288135594
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": true,
+        "seconds": 60.0,
+        "frames": 4247,
+        "fps": 70.78,
+        "fps_window_min": 61.86,
+        "power_w": 8.120118644067796,
+        "cpu_load_pct": 13.556497175141244,
+        "gpu_load_pct": 29.71186440677966,
+        "ram_used_mb": 2942.2033898305085,
+        "tj_temp_c": 51.58437288135593
+      },
+      {
+        "model": "yolo11n_fp16",
+        "source": "clip.mp4",
+        "mqtt": true,
+        "seconds": 60.0,
+        "frames": 4268,
+        "fps": 71.13,
+        "fps_window_min": 59.48,
+        "power_w": 8.156644067796611,
+        "cpu_load_pct": 13.505649717514125,
+        "gpu_load_pct": 38.59322033898305,
+        "ram_used_mb": 2954.101694915254,
+        "tj_temp_c": 51.758576271186435
+      }
+    ]
+  }
+}

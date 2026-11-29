@@ -1,0 +1,60 @@
+# Monitoring backend: MQTT broker -> Telegraf -> Prometheus -> Grafana.
+# Only Grafana is reachable from the network; the broker and Prometheus listen on
+# the Jetson itself (127.0.0.1). Memory limits keep the stack from squeezing the
+# detector, which shares the Jetson's 8 GB with the GPU.
+name: edge-monitoring
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.23
+    restart: unless-stopped
+    ports: ["127.0.0.1:1883:1883"]
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto-data:/mosquitto/data
+    mem_limit: 64m
+
+  telegraf:
+    image: telegraf:1.40.3
+    restart: unless-stopped
+    depends_on: [mosquitto]
+    volumes:
+      - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
+    mem_limit: 256m
+
+  prometheus:
+    image: prom/prometheus:v3.15.1
+    restart: unless-stopped
+    depends_on: [telegraf]
+    ports: ["127.0.0.1:9090:9090"]
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=1GB
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-data:/prometheus
+    mem_limit: 384m
+
+  grafana:
+    image: grafana/grafana:13.0.14
+    restart: unless-stopped
+    depends_on: [prometheus]
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?run ./setup.sh first to create .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/edge-detector.json
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    mem_limit: 768m
+
+volumes:
+  mosquitto-data:
+  prometheus-data:
+  grafana-data:

@@ -1,0 +1,33 @@
+# systemd unit for the detector. install_service.sh fills in @USER@, @DIR@ and @SOURCE@.
+[Unit]
+Description=Edge detector with MQTT telemetry (edge-ai-portfolio week 2)
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+# Give up after 5 failed starts in 5 minutes instead of looping forever.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=@USER@
+WorkingDirectory=@DIR@/week2-monitoring
+ExecStart=@DIR@/.venv/bin/python detect.py --source @SOURCE@
+# Loading the TensorRT engine and warming up takes about 15 s.
+TimeoutStartSec=180
+# detect.py pings the watchdog every second while frames are processed. No ping for
+# 30 s (hung loop, GPU stall, camera gone and not coming back) -> systemd kills it
+# and Restart= brings it back.
+WatchdogSec=30
+# A hung process may not react to the watchdog's SIGABRT; force-kill it 10 s later
+# instead of systemd's default 90 s.
+TimeoutAbortSec=10
+TimeoutStopSec=15
+Restart=always
+RestartSec=5
+# The C510's MJPEG stream makes libjpeg print "Corrupt JPEG data" about 5 times a
+# second (harmless: frames decode fine). Keep it out of the journal so real errors show.
+LogFilterPatterns=~Corrupt JPEG data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,4 @@
+# Week 2 adds one package to the week 1 environment:
+#   .venv/bin/python -m pip install -r week2-monitoring/requirements.txt
+-r ../week1-trt-detector/requirements.txt
+paho-mqtt==2.2.0

@@ -1,0 +1,49 @@
+# Alert rules. Firing alerts show on the Grafana dashboard and at
+# http://localhost:9090/alerts. Sending them somewhere (email, chat) needs
+# Alertmanager, left for later.
+groups:
+  - name: edge-detector
+    rules:
+      - alert: DeviceOffline
+        expr: status_online == 0
+        for: 10s
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.device }} is offline"
+          description: "The device disconnected, or the broker stopped hearing from it (MQTT last will)."
+
+      - alert: TelemetryMissing
+        # Online but silent: the detector process hangs, or messages are lost.
+        expr: status_online == 1 unless on(device) detector_fps
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.device }} is online but sends no detector metrics"
+
+      - alert: LowFPS
+        # Relative to the device's own recent normal, not a fixed number: a 15 FPS
+        # webcam and a 70 FPS video file both work. Fires when FPS stays below 80% of
+        # its 10-minute median, e.g. thermal throttling, a power-mode change, a
+        # competing process, or the camera dropping out (FPS 0).
+        expr: detector_fps < 0.8 * quantile_over_time(0.5, detector_fps[10m])
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.device }} runs at {{ $value | printf \"%.1f\" }} FPS, below its usual rate"
+          description: "Below 80% of its 10-minute median for 30 s. Check power mode, temperature, GPU load, other processes and the camera."
+
+      - alert: HighTemperature
+        expr: system_tj_temp_c > 85
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.device }} junction temperature {{ $value | printf \"%.0f\" }} °C"
+          description: "Above 85 °C for 1 minute. The Orin throttles from about 95-99 °C."
+
+      - alert: LowMemory
+        expr: system_ram_used_mb / system_ram_total_mb > 0.9
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.device }} uses {{ $value | humanizePercentage }} of RAM"
+          description: "CPU and GPU share this memory; running out stops the detector."

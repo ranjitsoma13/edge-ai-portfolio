@@ -7,7 +7,7 @@ Each week is a self-contained folder with its code, measured results on real har
 | Week | Project | Focus | Status |
 |---|---|---|---|
 | 1 | [Real-time detection with TensorRT](week1-trt-detector/) | Model optimization: FP16/INT8, latency, power, accuracy | Done: 2.2× end-to-end, 5.1× inference vs. PyTorch; INT8 at 15W matches FP16 at 25W on 25% less power |
-| 2 | Edge-to-cloud monitoring | MQTT telemetry, dashboards, offline buffering | Planned |
+| 2 | [Live monitoring with MQTT, Prometheus and Grafana](week2-monitoring/) | Device telemetry, dashboards, alerts, watchdog and self-recovery | Done: no measurable FPS or power cost, about 550 MB RAM; a hung detector shows as offline in 17 s and recovers by itself in 47 s |
 | 3 | Containers and OTA updates | CI/CD, Docker on Jetson, health-checked rollback | Planned |
 | 4 | Offline voice assistant | On-device speech-to-text → LLM → text-to-speech within 8 GB | Planned |
 | 5 | ROS 2 sensor fusion | Camera + IMU, real-time constraints | Planned |
@@ -24,6 +24,7 @@ The weeks build on each other. The week 1 detector becomes the application that 
 ## Reproduce it
 
 - [Week 1 setup guide](docs/week1-setup-guide.md): from a new Jetson Orin Nano to the published benchmark results, step by step.
+- [Week 2 how to run](week2-monitoring/README.md#how-to-run): the monitoring stack on top of week 1.
 - [Troubleshooting](docs/troubleshooting.md): every problem hit while building this, with its fix.
 
 If you reproduce the results, on this board or another, open an issue with your `results.md` and JetPack version.
