@@ -14,3 +14,5 @@ coco_eval.yaml
 week2-monitoring/clip.mp4
 week2-monitoring/overhead_runs*/
 week2-monitoring/stack/.env
+# Week 1b: NCNN exports
+*_ncnn_model/

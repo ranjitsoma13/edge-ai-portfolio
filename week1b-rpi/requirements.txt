@@ -1,0 +1,17 @@
+# Raspberry Pi 5 (CPU only). Install with:
+#   python3 -m venv ~/.venvs/edgeai
+#   TMPDIR=~/edgeai/tmp ~/.venvs/edgeai/bin/pip install -r requirements.txt
+# TMPDIR: Raspberry Pi OS (trixie) mounts /tmp as a 2 GB RAM disk, too small for the torch wheel.
+# The CPU-only PyTorch index keeps the download small; see README engineering note 2.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+ultralytics==8.4.220
+onnx==1.23.2
+onnxruntime==1.32.0
+onnxslim==0.1.99
+ncnn==1.0.20261020
+pnnx==20260526
+numpy==2.5.4
+opencv-python==5.1.0.95
+psutil==7.2.2

@@ -1,0 +1,300 @@
+{
+  "board": "Raspberry Pi 5 Model B Rev 1.0",
+  "torch_threads": 4,
+  "imgsz": 320,
+  "accuracy_data": "coco_eval.yaml",
+  "models": {
+    "pytorch": {
+      "repeats": 5,
+      "fps": 17.93,
+      "fps_sd": 0.04,
+      "inference_ms_mean": 53.19,
+      "inference_ms_sd": 0.14,
+      "inference_ms_p95": 56.24,
+      "inference_ms_p99": 63.68,
+      "preprocess_ms": 1.21,
+      "postprocess_ms": 0.97,
+      "pmic_power_w": 5.5,
+      "pmic_power_w_sd": 0.11,
+      "power_samples_per_run": 121,
+      "energy_mj_per_frame": 306.7,
+      "dynamic_energy_mj_per_frame": 180.7,
+      "temp_max_c": 68.1,
+      "arm_mhz_min": 2400,
+      "throttled_flags": [
+        "0x0"
+      ],
+      "runs": [
+        {
+          "fps": 17.93,
+          "inf": 53.23,
+          "pre": 1.21,
+          "post": 0.96,
+          "power_w": 5.46,
+          "samples": 121,
+          "temp_max": 66.4,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.01
+        },
+        {
+          "fps": 17.96,
+          "inf": 53.07,
+          "pre": 1.21,
+          "post": 1.01,
+          "power_w": 5.61,
+          "samples": 121,
+          "temp_max": 68.1,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.01
+        },
+        {
+          "fps": 17.89,
+          "inf": 53.34,
+          "pre": 1.22,
+          "post": 0.96,
+          "power_w": 5.36,
+          "samples": 121,
+          "temp_max": 68.1,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.01
+        },
+        {
+          "fps": 17.99,
+          "inf": 53.01,
+          "pre": 1.22,
+          "post": 0.97,
+          "power_w": 5.61,
+          "samples": 121,
+          "temp_max": 67.5,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.01
+        },
+        {
+          "fps": 17.9,
+          "inf": 53.29,
+          "pre": 1.21,
+          "post": 0.97,
+          "power_w": 5.44,
+          "samples": 122,
+          "temp_max": 68.1,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.01
+        }
+      ],
+      "mAP50_95": 0.2913,
+      "mAP50": 0.4208
+    },
+    "onnx": {
+      "repeats": 5,
+      "fps": 24.94,
+      "fps_sd": 0.24,
+      "inference_ms_mean": 33.57,
+      "inference_ms_sd": 0.32,
+      "inference_ms_p95": 36.13,
+      "inference_ms_p99": 36.81,
+      "preprocess_ms": 3.62,
+      "postprocess_ms": 2.41,
+      "pmic_power_w": 7.62,
+      "pmic_power_w_sd": 0.15,
+      "power_samples_per_run": 79,
+      "energy_mj_per_frame": 305.5,
+      "dynamic_energy_mj_per_frame": 214.9,
+      "temp_max_c": 74.7,
+      "arm_mhz_min": 2400,
+      "throttled_flags": [
+        "0x0"
+      ],
+      "runs": [
+        {
+          "fps": 25.37,
+          "inf": 33.03,
+          "pre": 3.48,
+          "post": 2.41,
+          "power_w": 7.76,
+          "samples": 79,
+          "temp_max": 73.0,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.6
+        },
+        {
+          "fps": 24.87,
+          "inf": 33.65,
+          "pre": 3.69,
+          "post": 2.39,
+          "power_w": 7.61,
+          "samples": 80,
+          "temp_max": 73.6,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.6
+        },
+        {
+          "fps": 24.87,
+          "inf": 33.66,
+          "pre": 3.64,
+          "post": 2.41,
+          "power_w": 7.53,
+          "samples": 80,
+          "temp_max": 74.7,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.6
+        },
+        {
+          "fps": 24.85,
+          "inf": 33.63,
+          "pre": 3.7,
+          "post": 2.41,
+          "power_w": 7.41,
+          "samples": 80,
+          "temp_max": 74.7,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.6
+        },
+        {
+          "fps": 24.76,
+          "inf": 33.88,
+          "pre": 3.59,
+          "post": 2.43,
+          "power_w": 7.77,
+          "samples": 80,
+          "temp_max": 74.7,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.6
+        }
+      ],
+      "mAP50_95": 0.293,
+      "mAP50": 0.4213
+    },
+    "ncnn": {
+      "repeats": 5,
+      "fps": 48.55,
+      "fps_sd": 1.39,
+      "inference_ms_mean": 17.5,
+      "inference_ms_sd": 0.56,
+      "inference_ms_p95": 20.17,
+      "inference_ms_p99": 39.77,
+      "preprocess_ms": 1.39,
+      "postprocess_ms": 1.27,
+      "pmic_power_w": 5.22,
+      "pmic_power_w_sd": 0.16,
+      "power_samples_per_run": 41,
+      "energy_mj_per_frame": 107.5,
+      "dynamic_energy_mj_per_frame": 61.0,
+      "temp_max_c": 71.9,
+      "arm_mhz_min": 2400,
+      "throttled_flags": [
+        "0x0"
+      ],
+      "runs": [
+        {
+          "fps": 48.52,
+          "inf": 17.5,
+          "pre": 1.38,
+          "post": 1.27,
+          "power_w": 5.09,
+          "samples": 42,
+          "temp_max": 71.9,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.54
+        },
+        {
+          "fps": 49.82,
+          "inf": 16.99,
+          "pre": 1.36,
+          "post": 1.26,
+          "power_w": 5.08,
+          "samples": 41,
+          "temp_max": 71.9,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.54
+        },
+        {
+          "fps": 46.21,
+          "inf": 18.45,
+          "pre": 1.45,
+          "post": 1.29,
+          "power_w": 5.27,
+          "samples": 44,
+          "temp_max": 71.4,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.54
+        },
+        {
+          "fps": 49.03,
+          "inf": 17.33,
+          "pre": 1.36,
+          "post": 1.25,
+          "power_w": 5.16,
+          "samples": 42,
+          "temp_max": 71.4,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.54
+        },
+        {
+          "fps": 49.16,
+          "inf": 17.22,
+          "pre": 1.4,
+          "post": 1.25,
+          "power_w": 5.48,
+          "samples": 42,
+          "temp_max": 70.8,
+          "arm_mhz_min": 2400.02,
+          "throttled": [
+            "0x0"
+          ],
+          "dets_per_frame": 4.54
+        }
+      ],
+      "mAP50_95": 0.2928,
+      "mAP50": 0.4211
+    }
+  },
+  "idle_pmic_power_w": 2.26,
+  "idle_temp_c": 63.7,
+  "camera": "/dev/v4l/by-id/usb-046d_081d_1D514AD0-video-index0",
+  "camera_resolution": "1280x720",
+  "frames": 300,
+  "repeats": 5,
+  "frame_mean_brightness": 131.9
+}
