@@ -9,7 +9,7 @@ Each week is a self-contained folder with its code, measured results on real har
 | 1 | [Real-time detection with TensorRT](week1-trt-detector/) | Model optimization: FP16/INT8, latency, power, accuracy | Done: 2.2× end-to-end, 5.1× inference vs. PyTorch; INT8 at 15W matches FP16 at 25W on 25% less power |
 | 1b | [Same detector on a Raspberry Pi 5](week1b-rpi/) | Hardware selection: CPU backends (PyTorch, ONNX Runtime, NCNN) and input size | Done: NCNN 12 FPS at full accuracy (Jetson FP16 is 5.3× faster); 49 FPS at 320 px for about 10 mAP points less |
 | 2 | [Live monitoring with MQTT, Prometheus and Grafana](week2-monitoring/) | Device telemetry, dashboards, alerts, watchdog and self-recovery | Done: no measurable FPS or power cost, about 550 MB RAM; a hung detector shows as offline in 17 s and recovers by itself in 47 s |
-| 3 | Containers and OTA updates | CI/CD, Docker on Jetson, health-checked rollback | Planned |
+| 3 | [Containers and signed OTA updates](week3-ota/) | Docker on Jetson, signed releases, health-checked rollback | Done: app updates download 10 kB, model updates 6 MB; crash, hang and slow releases roll back by themselves (12–75 s), tampered and replayed releases are refused, a killed update recovers |
 | 4 | Offline voice assistant | On-device speech-to-text → LLM → text-to-speech within 8 GB | Planned |
 | 5 | ROS 2 sensor fusion | Camera + IMU, real-time constraints | Planned |
 | 6 | Security hardening | SBOM, signed containers, threat model | Planned |
@@ -17,7 +17,7 @@ Each week is a self-contained folder with its code, measured results on real har
 ## Platform
 
 - **Board:** NVIDIA Jetson Orin Nano Developer Kit (8 GB), headless, managed over SSH
-- **Software:** JetPack 7.2 (Jetson Linux R39, Ubuntu 24.04, CUDA 13); TensorRT 10.16 (PyPI build, pinned)
+- **Software:** JetPack 7.2 (Jetson Linux R39, Ubuntu 24.04, CUDA 13); TensorRT 10.16 (PyPI build, pinned) for weeks 1–2; TensorRT 11.4 in the week 3 container
 - **Camera:** Logitech C510 USB webcam
 - **Comparison board (week 1b):** Raspberry Pi 5 (4 GB), CPU only
 
@@ -27,6 +27,7 @@ The weeks build on each other. The week 1 detector becomes the application that 
 
 - [Week 1 setup guide](docs/week1-setup-guide.md): from a new Jetson Orin Nano to the published benchmark results, step by step.
 - [Week 2 how to run](week2-monitoring/README.md#how-to-run): the monitoring stack on top of week 1.
+- [Week 3 how to run](week3-ota/README.md#how-to-run): container images, release signing and the update agent.
 - [Troubleshooting](docs/troubleshooting.md): every problem hit while building this, with its fix.
 
 If you reproduce the results, on this board or another, open an issue with your `results.md` and JetPack version.

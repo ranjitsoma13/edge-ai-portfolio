@@ -1,0 +1,11 @@
+{
+  "device_id": "soma",
+  "device_type": "jetson-orin-nano",
+  "channel": "ghcr.io/ranjitsoma13/edgedet-release:stable",
+  "poll_interval_s": 30,
+  "run": {
+    "source": "/data/clip.mp4",
+    "devices": [],
+    "mounts": ["/home/soma/edge-ai-portfolio/week2-monitoring/clip.mp4:/data/clip.mp4:ro"]
+  }
+}

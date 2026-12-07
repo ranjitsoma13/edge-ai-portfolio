@@ -16,3 +16,6 @@ week2-monitoring/overhead_runs*/
 week2-monitoring/stack/.env
 # Week 1b: NCNN exports
 *_ncnn_model/
+# Week 3: build outputs and test artefacts
+week3-ota/build/
+week3-ota/release/out/

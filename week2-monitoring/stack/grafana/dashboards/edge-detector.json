@@ -131,7 +131,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "detector_fps{device=~\"$device\"}",
+          "expr": "max by (device) (detector_fps{device=~\"$device\"})",
           "legendFormat": "{{device}}",
           "refId": "A"
         }
@@ -193,7 +193,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "detector_inf_ms{device=~\"$device\"}",
+          "expr": "max by (device) (detector_inf_ms{device=~\"$device\"})",
           "legendFormat": "{{device}}",
           "refId": "A"
         }
@@ -289,7 +289,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "system_power_w{device=~\"$device\"} / on(device) detector_fps{device=~\"$device\"} * 1000",
+          "expr": "max by (device) (system_power_w{device=~\"$device\"}) / max by (device) (detector_fps{device=~\"$device\"}) * 1000",
           "legendFormat": "{{device}}",
           "refId": "A"
         }
@@ -401,7 +401,7 @@
             "uid": "prometheus"
           },
           "expr": "detector_fps{device=~\"$device\"}",
-          "legendFormat": "{{device}} {{model}}",
+          "legendFormat": "{{device}} {{app_version}} + {{model_version}}",
           "refId": "A"
         }
       ],
@@ -425,7 +425,7 @@
           "mode": "multi"
         }
       },
-      "description": "Frames processed per second, measured on the device over each 1 s window."
+      "description": "Frames processed per second, measured on the device over each 1 s window. One line per release (app + model version), so an update shows as a change of colour."
     },
     {
       "id": 8,
@@ -447,7 +447,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "detector_cap_ms{device=~\"$device\"}",
+          "expr": "max by (device) (detector_cap_ms{device=~\"$device\"})",
           "legendFormat": "capture",
           "refId": "A"
         },
@@ -456,7 +456,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "detector_pre_ms{device=~\"$device\"}",
+          "expr": "max by (device) (detector_pre_ms{device=~\"$device\"})",
           "legendFormat": "pre-process",
           "refId": "B"
         },
@@ -465,7 +465,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "detector_inf_ms{device=~\"$device\"}",
+          "expr": "max by (device) (detector_inf_ms{device=~\"$device\"})",
           "legendFormat": "inference",
           "refId": "C"
         },
@@ -474,7 +474,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "detector_post_ms{device=~\"$device\"}",
+          "expr": "max by (device) (detector_post_ms{device=~\"$device\"})",
           "legendFormat": "post-process (NMS)",
           "refId": "D"
         }
@@ -761,7 +761,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "detector_loop_p95_ms{device=~\"$device\"}",
+          "expr": "max by (device) (detector_loop_p95_ms{device=~\"$device\"})",
           "legendFormat": "whole frame",
           "refId": "A"
         },
@@ -770,7 +770,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "detector_inf_p95_ms{device=~\"$device\"}",
+          "expr": "max by (device) (detector_inf_p95_ms{device=~\"$device\"})",
           "legendFormat": "inference",
           "refId": "B"
         }
@@ -898,6 +898,402 @@
           }
         }
       ]
+    },
+    {
+      "id": 16,
+      "type": "row",
+      "title": "Updates (week 3 OTA agent)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 17,
+      "type": "stat",
+      "title": "Release in use",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "ota_release_sequence{device=~\"$device\"}",
+          "legendFormat": "{{device}}: {{app_version}} + {{model_version}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name"
+      },
+      "description": "Sequence number of the signed release the device runs, with its app and model versions."
+    },
+    {
+      "id": 18,
+      "type": "stat",
+      "title": "Update",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 35,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "ota_updating{device=~\"$device\"}",
+          "legendFormat": "{{device}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Idle"
+                },
+                "1": {
+                  "text": "Updating"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "description": "Updating = a new release is starting or in its health check; the old one is stopped."
+    },
+    {
+      "id": 19,
+      "type": "stat",
+      "title": "Failed releases",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 35,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "ota_bad_releases{device=~\"$device\"}",
+          "legendFormat": "{{device}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "description": "Releases this device rolled back or refused (failed health check, too many interrupted attempts). Never retried."
+    },
+    {
+      "id": 20,
+      "type": "stat",
+      "title": "Watchdog restarts",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 35,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "ota_watchdog_restarts_total{device=~\"$device\"}",
+          "legendFormat": "{{device}}",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "description": "Detector restarts by the agent because frames stopped (since the agent started)."
+    },
+    {
+      "id": 21,
+      "type": "timeseries",
+      "title": "Release and FPS: an update shows as a step plus a short dip",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 39,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "ota_release_sequence{device=~\"$device\"}",
+          "legendFormat": "release ({{device}})",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max by (device) (detector_fps{device=~\"$device\"})",
+          "legendFormat": "FPS ({{device}})",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "ota_updating{device=~\"$device\"}",
+          "legendFormat": "updating ({{device}})",
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineInterpolation": "stepAfter",
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "custom.axisPlacement",
+                "value": "right"
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.axisLabel",
+                "value": "FPS"
+              },
+              {
+                "id": "custom.lineInterpolation",
+                "value": "linear"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "custom.axisLabel",
+                "value": "release"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "custom.fillOpacity",
+                "value": 30
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 0
+              },
+              {
+                "id": "custom.axisPlacement",
+                "value": "hidden"
+              },
+              {
+                "id": "max",
+                "value": 1
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "description": "Release sequence (left axis), detector FPS (right axis); the orange band marks updates in progress."
     }
   ]
 }

@@ -1,0 +1,5 @@
+# The app image needs only edgedet/ and detect.py
+*
+!edgedet/
+!detect.py
+edgedet/__pycache__

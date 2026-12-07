@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "sequence": 3,
+  "version": "1.2.3-crash+yolo11n-fp16-1",
+  "created": "2026-12-06T22:22:06+00:00",
+  "expires": "2027-01-05T22:22:06+00:00",
+  "device_types": [
+    "jetson-orin-nano"
+  ],
+  "app": {
+    "image": "ghcr.io/ranjitsoma13/edgedet-app@sha256:a7699fbe4d2cee596184c052e9bd6ea27edb99d3b55bbaedeb420a352666de06",
+    "version": "1.2.3-crash"
+  },
+  "model": {
+    "image": "ghcr.io/ranjitsoma13/edgedet-model@sha256:bfeb810bdd664235a1b5c3c5e2205f603772108dfea5717538af4acfb87356fd",
+    "version": "yolo11n-fp16-1",
+    "engine_sha256": "eda2bca53b122160c8c1ebac86ba4ab7b9c54e2e63626afea3fe537098daff8a",
+    "tensorrt": "11.4.1.31"
+  },
+  "notes": "test: crash"
+}

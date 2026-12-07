@@ -1,0 +1,24 @@
+# Update agent: keeps the detector container on the newest healthy release.
+# install_agent.sh fills in @USER@ (a member of the docker group).
+[Unit]
+Description=Edge detector OTA update agent (edge-ai-portfolio week 3)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+User=@USER@
+SupplementaryGroups=docker
+ExecStart=/opt/edge-ota/venv/bin/python /opt/edge-ota/ota_agent.py --config /etc/edge-ota/config.json
+# State (current/previous release, history) lives in /var/lib/edge-ota.
+StateDirectory=edge-ota
+Restart=always
+RestartSec=10
+# Stopping the agent leaves the detector running; it only stops managing it.
+TimeoutStopSec=30
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

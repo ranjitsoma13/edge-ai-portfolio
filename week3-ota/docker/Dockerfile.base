@@ -1,0 +1,41 @@
+# syntax=docker/dockerfile:1
+# Base image: Ubuntu + TensorRT runtime + Python packages. It is large (TensorRT's
+# library alone is about 900 MB) but changes rarely: devices download it once and
+# keep it, so an app or model update only downloads the small layers on top.
+#
+# The GPU driver is NOT in the image: Docker's NVIDIA CDI support mounts the host's
+# driver libraries at run time (docker run --device nvidia.com/gpu=all), so the image
+# must match the host's JetPack release (here R39.2, TensorRT 11.4, CUDA 13).
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+
+ARG L4T_RELEASE=r39.2
+ARG TRT_VERSION=11.4.1.31-1+cuda13.4
+# NVIDIA's Jetson apt signing key (fingerprint 3C6D1FF3100C8C3ABB0869C0E6543461A9996195),
+# pinned by checksum so a changed download fails the build.
+ADD --checksum=sha256:576f852981855e5c6cfb9b625ffb51b984ca451f1181b2e70435b005034fad55 \
+    https://repo.download.nvidia.com/jetson/jetson-ota-public.asc /etc/apt/trusted.gpg.d/jetson-ota-public.asc
+
+# ca-certificates first: NVIDIA's repository is HTTPS-only.
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
+ && chmod 644 /etc/apt/trusted.gpg.d/jetson-ota-public.asc \
+ && echo "deb https://repo.download.nvidia.com/jetson/common ${L4T_RELEASE} main" > /etc/apt/sources.list.d/nvidia-l4t.list \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends \
+      python3 python3-venv \
+      libnvinfer11=${TRT_VERSION} python3-libnvinfer=${TRT_VERSION} \
+      libnvinfer-plugin11=${TRT_VERSION} libnvinfer-vc-plugin11=${TRT_VERSION} libnvonnxparsers11=${TRT_VERSION} \
+      cuda-cudart-13-2 \
+ && rm -rf /var/lib/apt/lists/* \
+ # The builder's kernel libraries (2.2 GB, one per GPU generation) are only needed to
+ # build engines, which happens on the release side; the runtime doesn't load them.
+ && rm -f /usr/lib/aarch64-linux-gnu/libnvinfer_builder_resource*
+
+# --system-site-packages: TensorRT's Python bindings come from the apt package above.
+RUN python3 -m venv --system-site-packages /opt/venv \
+ && /opt/venv/bin/pip install --no-cache-dir \
+      numpy==2.5.5 opencv-python-headless==5.1.0.95 paho-mqtt==2.2.0
+
+# Unprivileged user; the camera and GPU device nodes belong to group "video" (44),
+# added at run time with --group-add.
+# Ubuntu 24.04 images ship a user "ubuntu" with UID 1000; replace it.
+RUN userdel --remove ubuntu && useradd --uid 1000 --create-home --shell /usr/sbin/nologin edgedet

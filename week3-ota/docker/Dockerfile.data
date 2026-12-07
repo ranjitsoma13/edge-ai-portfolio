@@ -1,0 +1,7 @@
+# Data-only image for a model package or a release manifest: files, no OS. The
+# registry stores and compresses it like any image (a 90 MB engine travels as about
+# 6 MB) and it is addressed by digest, so devices fetch it with the same pull and
+# credentials as the app. It is never run: the agent copies the files out.
+FROM scratch
+COPY . /
+CMD ["none"]

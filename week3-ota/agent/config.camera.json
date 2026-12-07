@@ -1,0 +1,11 @@
+{
+  "device_id": "soma",
+  "device_type": "jetson-orin-nano",
+  "channel": "ghcr.io/ranjitsoma13/edgedet-release:stable",
+  "poll_interval_s": 60,
+  "run": {
+    "source": "0",
+    "devices": ["/dev/video0"],
+    "mounts": []
+  }
+}
