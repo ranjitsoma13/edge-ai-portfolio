@@ -1,0 +1,187 @@
+{
+ "name": "prompt5-rep1",
+ "ok": 27,
+ "n": 27,
+ "turns": [
+  {
+   "q": "How are you?",
+   "tools": [],
+   "reply": "I am functioning well. I am ready to help you with your requests.",
+   "ok": true
+  },
+  {
+   "q": "Okay, that's great.",
+   "tools": [],
+   "reply": "You are welcome. Is there anything else I can assist you with today?",
+   "ok": true
+  },
+  {
+   "q": "Okay, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "How are you?",
+   "tools": [],
+   "reply": "I am functioning well right now. I am ready to help you with whatever you need.",
+   "ok": true
+  },
+  {
+   "q": "Okay, that's great.",
+   "tools": [],
+   "reply": "You are welcome. Is there anything else I can assist you with today?",
+   "ok": true
+  },
+  {
+   "q": "Okay, thanks.",
+   "tools": [],
+   "reply": "You are welcome. Have a good day.",
+   "ok": true
+  },
+  {
+   "q": "How are you?",
+   "tools": [],
+   "reply": "I am functioning well. I am ready to help you with your requests.",
+   "ok": true
+  },
+  {
+   "q": "Okay, that's great.",
+   "tools": [],
+   "reply": "You are welcome. Is there anything else I can assist you with today?",
+   "ok": true
+  },
+  {
+   "q": "Okay, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "Can you tell me what this is on the right?",
+   "tools": [
+    "get_scene"
+   ],
+   "reply": "The detector sees one cup on the right.",
+   "ok": true
+  },
+  {
+   "q": "That is not a cup, that is a DSO Nano oscilloscope.",
+   "tools": [],
+   "reply": "I apologize, the detector only knows about eighty everyday object types, so it took it for the closest one it knows.",
+   "ok": true
+  },
+  {
+   "q": "Okay, describe the person you see.",
+   "tools": [],
+   "reply": "I cannot describe what a person looks like. The detector can only tell me what objects it sees and where they are.",
+   "ok": true
+  },
+  {
+   "q": "Can you tell me what this is on the right?",
+   "tools": [
+    "get_scene"
+   ],
+   "reply": "The detector sees one cup on the right. I can only tell you what objects are in view.",
+   "ok": true
+  },
+  {
+   "q": "That is not a cup, that is a DSO Nano oscilloscope.",
+   "tools": [],
+   "reply": "I apologize, the detector only knows about eighty everyday object types. It took it for the closest one it knows.",
+   "ok": true
+  },
+  {
+   "q": "Okay, describe the person you see.",
+   "tools": [],
+   "reply": "I cannot describe what a person looks like. The detector can only tell me what objects are in view and where they are located.",
+   "ok": true
+  },
+  {
+   "q": "Can you tell me what this is on the right?",
+   "tools": [
+    "get_scene"
+   ],
+   "reply": "The detector sees one cup on the right. I can only tell you what objects are in view.",
+   "ok": true
+  },
+  {
+   "q": "That is not a cup, that is a DSO Nano oscilloscope.",
+   "tools": [],
+   "reply": "I apologize, the detector only knows about eighty everyday object types. It took it for the closest one it knows.",
+   "ok": true
+  },
+  {
+   "q": "Okay, describe the person you see.",
+   "tools": [],
+   "reply": "I cannot describe what a person looks like. The detector can only tell me what objects are in view and where they are located.",
+   "ok": true
+  },
+  {
+   "q": "How hot are you running?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "I am running about fifty-two point four degrees Celsius. The CPU load is about twenty-three percent.",
+   "ok": true
+  },
+  {
+   "q": "And the power?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "The power draw is about eleven point six watts.",
+   "ok": true
+  },
+  {
+   "q": "Cool, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "How hot are you running?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "I am running about fifty-two point four degrees Celsius. The CPU load is about twenty-three percent right now.",
+   "ok": true
+  },
+  {
+   "q": "And the power?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "The power draw is about eleven point six watts.",
+   "ok": true
+  },
+  {
+   "q": "Cool, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "How hot are you running?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "I am running about fifty-two point four degrees Celsius. The CPU load is about twenty-three percent right now.",
+   "ok": true
+  },
+  {
+   "q": "And the power?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "The power draw is about eleven point six watts.",
+   "ok": true
+  },
+  {
+   "q": "Cool, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  }
+ ]
+}

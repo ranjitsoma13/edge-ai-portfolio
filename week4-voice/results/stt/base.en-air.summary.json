@@ -1,0 +1,11 @@
+{
+  "model": "base.en",
+  "set": "air",
+  "utterances": 300,
+  "audio_minutes": 39.2,
+  "wer_pct": 6.48,
+  "latency_ms_median": 336,
+  "latency_ms_p90": 617,
+  "latency_ms_median_clips_le_5s": 248,
+  "real_time_factor": 0.049
+}

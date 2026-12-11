@@ -1,0 +1,17 @@
+{
+  "model": "gemma-oldprompt-knowledge",
+  "questions": 6,
+  "repeats": 3,
+  "tool_choice_pct": 100.0,
+  "tool_choice_needs_tool_pct": null,
+  "no_tool_when_not_needed_pct": 100.0,
+  "grounded_pct": 33.3,
+  "speakable_pct": 100.0,
+  "first_sentence_ms_median": 616,
+  "first_sentence_ms_p90": 771,
+  "first_sentence_ms_tool_median": 0,
+  "first_sentence_ms_chat_median": 616,
+  "total_ms_median": 845,
+  "decode_tok_s_median": 23.8,
+  "reply_tokens_median": 19.0
+}

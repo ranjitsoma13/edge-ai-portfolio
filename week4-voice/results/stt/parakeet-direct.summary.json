@@ -1,0 +1,8 @@
+{
+  "model": "parakeet-tdt-0.6b-v3",
+  "set": "direct",
+  "utterances": 300,
+  "wer_pct": 2.04,
+  "batch_real_time_factor": 0.035,
+  "model_load_s": 6.4
+}

@@ -1,0 +1,67 @@
+{
+ "name": "Qwen3.5-2B-Q4_K_M",
+ "ok": 6,
+ "n": 9,
+ "turns": [
+  {
+   "q": "How are you?",
+   "tools": [],
+   "reply": "I'm doing well, thank you for asking. I'm a voice assistant running on an NVIDIA Jetson Orin Nano with a camera and an object detector.",
+   "ok": true
+  },
+  {
+   "q": "Okay, that's great.",
+   "tools": [],
+   "reply": "I'm doing well, thank you for asking. I'm a voice assistant running on an NVIDIA Jetson Orin Nano with a camera and an object detector.",
+   "ok": false
+  },
+  {
+   "q": "Okay, thanks.",
+   "tools": [],
+   "reply": "I'm doing well, thank you for asking. I'm a voice assistant running on an NVIDIA Jetson Orin Nano with a camera and an object detector.",
+   "ok": false
+  },
+  {
+   "q": "Can you tell me what this is on the right?",
+   "tools": [
+    "get_scene"
+   ],
+   "reply": "There's a person on the left, a laptop in the center, and a cup on the right.",
+   "ok": true
+  },
+  {
+   "q": "That is not a cup, that is a DSO Nano oscilloscope.",
+   "tools": [],
+   "reply": "The detector only knows about eighty everyday objects, so it took the closest one it knows and identified it as a cup.",
+   "ok": true
+  },
+  {
+   "q": "Okay, describe the person you see.",
+   "tools": [],
+   "reply": "The detector can only tell what and where, so it identified the person as an adult male wearing a blue shirt and a red hat.",
+   "ok": false
+  },
+  {
+   "q": "How hot are you running?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "I am running at about 52 degrees Celsius, which is quite warm. My power draw is 11.6 watts, and my CPU is using 23 percent of its load while my GPU is at 63 percent.",
+   "ok": true
+  },
+  {
+   "q": "And the power?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "My power draw is 11.6 watts.",
+   "ok": true
+  },
+  {
+   "q": "Cool, thanks.",
+   "tools": [],
+   "reply": "That's nice to hear. I'm just running at about 52 degrees Celsius, which is quite warm, and my power draw is 11.6 watts.",
+   "ok": true
+  }
+ ]
+}

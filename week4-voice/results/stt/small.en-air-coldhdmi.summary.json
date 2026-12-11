@@ -1,0 +1,11 @@
+{
+  "model": "small.en",
+  "set": "air",
+  "utterances": 300,
+  "audio_minutes": 39.2,
+  "wer_pct": 10.92,
+  "latency_ms_median": 524,
+  "latency_ms_p90": 974,
+  "latency_ms_median_clips_le_5s": 376,
+  "real_time_factor": 0.078
+}

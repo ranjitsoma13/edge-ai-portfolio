@@ -19,3 +19,9 @@ week2-monitoring/stack/.env
 # Week 3: build outputs and test artefacts
 week3-ota/build/
 week3-ota/release/out/
+# Week 4: models, recordings and personal data
+week4-voice/models/
+week4-voice/runs/
+week4-voice/*.jpg
+*.gguf
+*.pkl

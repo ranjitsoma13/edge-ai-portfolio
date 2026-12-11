@@ -1,0 +1,17 @@
+{
+  "model": "gemma-4-E2B-it-Q4_K_M.prompt2",
+  "questions": 30,
+  "repeats": 2,
+  "tool_choice_pct": 96.7,
+  "tool_choice_needs_tool_pct": 95.5,
+  "no_tool_when_not_needed_pct": 100.0,
+  "grounded_pct": 98.3,
+  "speakable_pct": 100.0,
+  "first_sentence_ms_median": 1004,
+  "first_sentence_ms_p90": 1200,
+  "first_sentence_ms_tool_median": 1124,
+  "first_sentence_ms_chat_median": 509,
+  "total_ms_median": 1392,
+  "decode_tok_s_median": 24.0,
+  "reply_tokens_median": 29.0
+}

@@ -11,6 +11,8 @@ Differences from week 2:
     the agent uses it to decide whether a new release is healthy.
 
 MQTT topics are the same as week 2, so the week 2 stack and dashboard work unchanged.
+Since release 11 it also publishes edge/<device>/scene: what is in view right now, for
+the week 4 voice assistant (the week 2 "detections" topic only has running totals).
 """
 import argparse
 import json
@@ -53,6 +55,31 @@ def model_version(engine_path):
         return json.loads(meta.read_text()).get("model_version", "unknown")
     except (OSError, ValueError):
         return "unknown"
+
+
+def scene_summary(frames, last_boxes, names, width):
+    """What is in view over one window, robust to single-frame flicker.
+
+    A class is reported if it was detected in at least half the frames; its count is
+    the median per-frame count. "where" is the horizontal position of the largest box
+    of that class in the window's last frame.
+    """
+    if not frames:
+        return {}
+    objects = {}
+    for c in set().union(*frames):
+        counts = sorted(f.get(c, 0) for f in frames)
+        if sum(1 for n in counts if n) * 2 < len(frames):
+            continue
+        entry = {"count": max(1, counts[len(counts) // 2])}
+        mine = last_boxes[last_boxes[:, 5].astype(int) == c]
+        if len(mine):
+            b = mine[np.argmax((mine[:, 2] - mine[:, 0]) * (mine[:, 3] - mine[:, 1]))]
+            x = (b[0] + b[2]) / 2 / width
+            entry["where"] = "left" if x < 1 / 3 else "right" if x > 2 / 3 else "centre"
+            entry["confidence"] = round(float(b[4]), 2)
+        objects[names[c]] = entry
+    return objects
 
 
 def main():
@@ -104,12 +131,13 @@ def main():
     total_frames, read_failures, last_frame_at = 0, 0, None
     win = {"cap": [], "pre": [], "inf": [], "post": [], "loop": [], "objs": 0}
     class_totals = Counter()
+    scene_frames, last_boxes, frame_width = [], np.zeros((0, 6), np.float32), 1
     tags = {"model": label, "app_version": APP_VERSION, "model_version": mver}
     print(f"edgedet {APP_VERSION}, model {mver}, on {args.source}; "
           f"MQTT {'off' if pub is None else args.broker}", flush=True)
 
     def end_window(now):
-        nonlocal win, win_start
+        nonlocal win, win_start, scene_frames
         n = len(win["loop"])
         fps = n / (now - win_start)
         write_health(args.health_file, {
@@ -129,6 +157,10 @@ def main():
                 pub.publish("detections", {"class": c, "total": total})
             if stats.latest:
                 pub.publish("system", dict(stats.latest))
+            pub.publish("scene", {"ts": round(time.time(), 2), "frames": len(scene_frames),
+                                  "objects": scene_summary(scene_frames, last_boxes,
+                                                           det.names, frame_width)})
+        scene_frames = []
         win = {k: ([] if k != "objs" else 0) for k in win}
         win_start = now
 
@@ -156,6 +188,8 @@ def main():
 
         cls = boxes[:, 5].astype(int).tolist()
         class_totals.update(det.names[c] for c in cls)
+        scene_frames.append(Counter(cls))
+        last_boxes, frame_width = boxes, frame.shape[1]
         win["objs"] += len(cls)
         win["cap"].append((t1 - t0) * 1000)
         win["pre"].append((t2 - t1) * 1000)

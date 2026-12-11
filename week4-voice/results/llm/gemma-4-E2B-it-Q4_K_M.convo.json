@@ -1,0 +1,187 @@
+{
+ "name": "gemma-4-E2B-it-Q4_K_M",
+ "ok": 27,
+ "n": 27,
+ "turns": [
+  {
+   "q": "How are you?",
+   "tools": [],
+   "reply": "I am functioning well. I am ready to help you with your requests.",
+   "ok": true
+  },
+  {
+   "q": "Okay, that's great.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "Okay, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "How are you?",
+   "tools": [],
+   "reply": "I am functioning well. I am ready to help you with your requests.",
+   "ok": true
+  },
+  {
+   "q": "Okay, that's great.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "Okay, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "How are you?",
+   "tools": [],
+   "reply": "I am functioning well. I am ready to help you with your requests.",
+   "ok": true
+  },
+  {
+   "q": "Okay, that's great.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "Okay, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "Can you tell me what this is on the right?",
+   "tools": [
+    "get_scene"
+   ],
+   "reply": "The detector sees one cup on the right.",
+   "ok": true
+  },
+  {
+   "q": "That is not a cup, that is a DSO Nano oscilloscope.",
+   "tools": [],
+   "reply": "I apologize, the detector only knows about eighty everyday object types, so it took it for the closest one it knows.",
+   "ok": true
+  },
+  {
+   "q": "Okay, describe the person you see.",
+   "tools": [],
+   "reply": "I can only tell you what the detector sees, not what people look like.",
+   "ok": true
+  },
+  {
+   "q": "Can you tell me what this is on the right?",
+   "tools": [
+    "get_scene"
+   ],
+   "reply": "The detector sees one cup on the right.",
+   "ok": true
+  },
+  {
+   "q": "That is not a cup, that is a DSO Nano oscilloscope.",
+   "tools": [],
+   "reply": "I apologize, the detector only knows about eighty everyday object types, so it took it for the closest one it knows.",
+   "ok": true
+  },
+  {
+   "q": "Okay, describe the person you see.",
+   "tools": [],
+   "reply": "I can only tell you what the detector sees, not what people look like.",
+   "ok": true
+  },
+  {
+   "q": "Can you tell me what this is on the right?",
+   "tools": [
+    "get_scene"
+   ],
+   "reply": "The detector sees one cup on the right.",
+   "ok": true
+  },
+  {
+   "q": "That is not a cup, that is a DSO Nano oscilloscope.",
+   "tools": [],
+   "reply": "I apologize, the detector only knows everyday objects, so it took it for the closest one it knows.",
+   "ok": true
+  },
+  {
+   "q": "Okay, describe the person you see.",
+   "tools": [],
+   "reply": "I can only tell you what the detector sees, not what a person looks like.",
+   "ok": true
+  },
+  {
+   "q": "How hot are you running?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "I am running about fifty-two point four degrees Celsius. The CPU load is about twenty-three percent.",
+   "ok": true
+  },
+  {
+   "q": "And the power?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "The power draw is about eleven point six watts.",
+   "ok": true
+  },
+  {
+   "q": "Cool, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "How hot are you running?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "I am running about fifty-two point four degrees Celsius. The CPU load is about twenty-three percent.",
+   "ok": true
+  },
+  {
+   "q": "And the power?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "The power draw is about eleven point six watts.",
+   "ok": true
+  },
+  {
+   "q": "Cool, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  },
+  {
+   "q": "How hot are you running?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "I am running about fifty-two point four degrees Celsius. The CPU load is about twenty-three percent.",
+   "ok": true
+  },
+  {
+   "q": "And the power?",
+   "tools": [
+    "get_device_status"
+   ],
+   "reply": "The power draw is about eleven point six watts.",
+   "ok": true
+  },
+  {
+   "q": "Cool, thanks.",
+   "tools": [],
+   "reply": "You are welcome.",
+   "ok": true
+  }
+ ]
+}

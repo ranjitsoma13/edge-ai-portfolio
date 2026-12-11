@@ -1,0 +1,17 @@
+{
+  "model": "Qwen3.5-2B-Q4_K_M.prompt2",
+  "questions": 30,
+  "repeats": 2,
+  "tool_choice_pct": 85.0,
+  "tool_choice_needs_tool_pct": 84.1,
+  "no_tool_when_not_needed_pct": 87.5,
+  "grounded_pct": 93.3,
+  "speakable_pct": 100.0,
+  "first_sentence_ms_median": 1082,
+  "first_sentence_ms_p90": 1386,
+  "first_sentence_ms_tool_median": 1189,
+  "first_sentence_ms_chat_median": 712,
+  "total_ms_median": 1174,
+  "decode_tok_s_median": 33.8,
+  "reply_tokens_median": 33.0
+}

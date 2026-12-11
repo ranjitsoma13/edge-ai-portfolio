@@ -138,6 +138,10 @@ class Agent:
         self.state = self._load_state()
         self.last_channel_id = None
         self.fps_history = []          # (time, fps) of the running release, for the gate
+        # FPS depends on what the detector is fed (a video file runs as fast as the GPU
+        # allows, a camera at its frame rate), so a saved FPS is only a valid baseline
+        # for the same run configuration.
+        self.run_key = hashlib.sha256(json.dumps(cfg["run"], sort_keys=True).encode()).hexdigest()[:12]
         self.restarts_by_agent = 0
         self.running = True
         self.mq = None
@@ -197,9 +201,19 @@ class Agent:
         name = self.container_name(rel)
         info = self.inspect(name)
         if info:
-            if not info["State"]["Running"]:
-                docker("start", name)
-            return name
+            labels = info["Config"].get("Labels") or {}
+            if labels.get("edge-ota.run_key") == self.run_key:
+                if not info["State"]["Running"]:
+                    docker("start", name)
+                return name
+            # Created under a different run configuration (e.g. a video file before the
+            # camera was set up). Restarting it would run, and measure, the wrong thing:
+            # release 12 was rolled back against 109 FPS from a rollback target that had
+            # quietly gone back to the video file. Recreate it with the current config.
+            self.event("recreating", container=name,
+                       old_run_key=labels.get("edge-ota.run_key"), run_key=self.run_key)
+            docker("rm", "-f", name, check=False)
+            self.fps_history.clear()
         run = self.cfg["run"]
         model_dir = self.state_dir / "models" / rel["engine_sha256"]
         args = ["run", "-d", "--name", name,
@@ -211,6 +225,7 @@ class Agent:
                 "--memory", run["memory"],
                 "--log-opt", "max-size=10m", "--log-opt", "max-file=3",
                 "--label", f"edge-ota.sequence={rel['sequence']}",
+                "--label", f"edge-ota.run_key={self.run_key}",
                 "-e", f"DEVICE_ID={self.cfg['device_id']}",
                 "-v", f"{self.cfg['health_dir']}:/run/edgedet",
                 "-v", f"{model_dir}:/models/current:ro",
@@ -311,8 +326,13 @@ class Agent:
         # Just after an agent restart there is no live history: fall back to the speed
         # the running release showed in its own gate (saved in the state file), so a slow
         # release retried after an interrupted update is still compared against something.
+        # Only if it was measured with the same run configuration: release 11 was
+        # wrongly rolled back when a baseline from a video file (91 FPS) was applied to
+        # the camera (15 FPS).
         cur = self.state["current"]
-        return cur.get("median_fps") if cur else None
+        if cur and cur.get("median_fps") and cur.get("run_key") == self.run_key:
+            return cur["median_fps"]
+        return None
 
     def prepare(self, m):
         """Download everything before touching the running release."""
@@ -385,10 +405,16 @@ class Agent:
             self.event("rejected", sequence=m["sequence"], reason="interrupted too many times")
             self.save()
             return
+        cur = self.state["current"]
+        baseline = self.baseline_fps()
+        if baseline is None and cur and self.state["phase"] != "updating":
+            # The running release works but there is nothing valid to compare a new one
+            # against yet: measure it first (a few watchdog ticks), retry at next poll.
+            self.event("deferred", sequence=m["sequence"],
+                       reason="measuring the running release's FPS for a baseline first")
+            return "deferred"
         self.event("downloading", sequence=m["sequence"], version=m["version"])
         rel = self.prepare(m)
-        baseline = self.baseline_fps()
-        cur = self.state["current"]
 
         self.state.update(phase="updating", target=rel)
         self.state["attempts"][seq] = attempts + 1
@@ -406,6 +432,7 @@ class Agent:
 
         if reason is None:
             rel["median_fps"] = self.last_gate_fps
+            rel["run_key"] = self.run_key
             self.state.update(phase="idle", target=None, previous=cur, current=rel)
             self.event("updated", sequence=rel["sequence"], version=rel["version"],
                        seconds=round(time.time() - t_switch))
@@ -484,8 +511,8 @@ class Agent:
                     if fetched:
                         manifest, image_id = fetched
                         try:
-                            if self.check(manifest):
-                                self.update(manifest)
+                            if self.check(manifest) and self.update(manifest) == "deferred":
+                                image_id = self.last_channel_id  # retry it at the next poll
                         except Rejected:
                             self.last_channel_id = image_id
                             raise

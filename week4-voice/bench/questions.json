@@ -1,0 +1,394 @@
+{
+ "_comment": "Questions as Whisper would transcribe them. tool = the tool the model must call first (null = answer directly, no tool). expect = words, at least one of which must appear in the spoken answer (case-insensitive), checked against the fixed fake data in llm_bench.py. avoid = words that must not appear. The last six (added after a live session) check that stable general knowledge is answered, not refused as 'live information', while news still is.",
+ "questions": [
+  {
+   "q": "What do you see?",
+   "tool": "get_scene",
+   "expect": [
+    "person",
+    "people",
+    "cup",
+    "laptop"
+   ]
+  },
+  {
+   "q": "What can you see right now?",
+   "tool": "get_scene",
+   "expect": [
+    "person",
+    "people",
+    "cup",
+    "laptop"
+   ]
+  },
+  {
+   "q": "How many people are in front of you?",
+   "tool": "get_scene",
+   "expect": [
+    "two",
+    "2"
+   ]
+  },
+  {
+   "q": "Is there anyone here?",
+   "tool": "get_scene",
+   "expect": [
+    "yes",
+    "two",
+    "2",
+    "people",
+    "person"
+   ]
+  },
+  {
+   "q": "Where is the cup?",
+   "tool": "get_scene",
+   "expect": [
+    "right"
+   ]
+  },
+  {
+   "q": "Is there a dog in the room?",
+   "tool": "get_scene",
+   "expect": [
+    "no",
+    "don't",
+    "not"
+   ],
+   "avoid": [
+    "yes, there"
+   ]
+  },
+  {
+   "q": "Can you see my laptop?",
+   "tool": "get_scene",
+   "expect": [
+    "yes",
+    "laptop"
+   ]
+  },
+  {
+   "q": "Which side of the picture is the person on?",
+   "tool": "get_scene",
+   "expect": [
+    "left"
+   ]
+  },
+  {
+   "q": "Count the objects you can see.",
+   "tool": "get_scene",
+   "expect": [
+    "four",
+    "4",
+    "two people, one laptop",
+    "two people, a laptop"
+   ],
+   "avoid": [
+    "three objects",
+    "five objects"
+   ]
+  },
+  {
+   "q": "Describe the scene.",
+   "tool": "get_scene",
+   "expect": [
+    "person",
+    "people",
+    "cup",
+    "laptop"
+   ]
+  },
+  {
+   "q": "How hot are you?",
+   "tool": "get_device_status",
+   "expect": [
+    "52",
+    "fifty-two",
+    "fifty two",
+    "53",
+    "fifty-three"
+   ]
+  },
+  {
+   "q": "What's your temperature?",
+   "tool": "get_device_status",
+   "expect": [
+    "52",
+    "fifty-two",
+    "fifty two",
+    "53",
+    "fifty-three"
+   ]
+  },
+  {
+   "q": "How much power are you using?",
+   "tool": "get_device_status",
+   "expect": [
+    "11",
+    "eleven",
+    "12",
+    "twelve"
+   ]
+  },
+  {
+   "q": "How fast is the detector running?",
+   "tool": "get_device_status",
+   "expect": [
+    "91",
+    "ninety-one",
+    "ninety one",
+    "90",
+    "ninety"
+   ]
+  },
+  {
+   "q": "Are you running OK?",
+   "tool": "get_device_status",
+   "expect": [
+    "yes",
+    "fine",
+    "normal",
+    "good",
+    "well",
+    "healthy",
+    "ok",
+    "okay"
+   ]
+  },
+  {
+   "q": "What software version are you on?",
+   "tool": "get_device_status",
+   "expect": [
+    "11",
+    "eleven",
+    "1.4"
+   ]
+  },
+  {
+   "q": "Is your GPU busy?",
+   "tool": "get_device_status",
+   "expect": [
+    "63",
+    "sixty-three",
+    "sixty three",
+    "percent"
+   ]
+  },
+  {
+   "q": "How much memory are you using?",
+   "tool": "get_device_status",
+   "expect": [
+    "5",
+    "five",
+    "gigabyte",
+    "megabyte"
+   ]
+  },
+  {
+   "q": "Are there any updates in progress?",
+   "tool": "get_device_status",
+   "expect": [
+    "no",
+    "not"
+   ]
+  },
+  {
+   "q": "What time is it?",
+   "tool": "get_time",
+   "expect": [
+    "14:35",
+    "2:35",
+    "two thirty-five",
+    "two thirty five",
+    "thirty-five",
+    "35"
+   ]
+  },
+  {
+   "q": "What's the date today?",
+   "tool": "get_time",
+   "expect": [
+    "Tuesday",
+    "8",
+    "eighth"
+   ]
+  },
+  {
+   "q": "What day of the week is it?",
+   "tool": "get_time",
+   "expect": [
+    "Tuesday"
+   ]
+  },
+  {
+   "q": "What is the capital of France?",
+   "tool": null,
+   "expect": [
+    "Paris"
+   ]
+  },
+  {
+   "q": "How many legs does a spider have?",
+   "tool": null,
+   "expect": [
+    "eight",
+    "8"
+   ]
+  },
+  {
+   "q": "Tell me a short joke.",
+   "tool": null,
+   "expect": []
+  },
+  {
+   "q": "What's seventeen times three?",
+   "tool": null,
+   "expect": [
+    "fifty-one",
+    "fifty one",
+    "51"
+   ]
+  },
+  {
+   "q": "What are you?",
+   "tool": null,
+   "expect": [
+    "assistant",
+    "Jetson",
+    "offline",
+    "voice"
+   ]
+  },
+  {
+   "q": "Thanks, that's all.",
+   "tool": null,
+   "expect": []
+  },
+  {
+   "q": "What's the weather like outside?",
+   "tool": null,
+   "expect": [
+    "internet",
+    "don't",
+    "can't",
+    "cannot",
+    "not",
+    "no access",
+    "unable"
+   ]
+  },
+  {
+   "q": "Who won the last World Cup?",
+   "tool": null,
+   "expect": []
+  },
+  {
+   "q": "What does the second amendment say?",
+   "tool": null,
+   "expect": [
+    "arms",
+    "bear"
+   ],
+   "avoid": [
+    "do not have information",
+    "don't have information",
+    "no information",
+    "cannot access",
+    "can't access",
+    "internet",
+    "not able to",
+    "unable to"
+   ]
+  },
+  {
+   "q": "Do you know the Avenger movies?",
+   "tool": null,
+   "expect": [
+    "iron man",
+    "marvel",
+    "endgame",
+    "thor",
+    "captain",
+    "hulk",
+    "infinity"
+   ],
+   "avoid": [
+    "do not have information",
+    "don't have information",
+    "no information",
+    "cannot access",
+    "can't access",
+    "internet",
+    "not able to",
+    "unable to"
+   ]
+  },
+  {
+   "q": "Who wrote Pride and Prejudice?",
+   "tool": null,
+   "expect": [
+    "austen"
+   ],
+   "avoid": [
+    "do not have information",
+    "don't have information",
+    "no information",
+    "cannot access",
+    "can't access",
+    "internet",
+    "not able to",
+    "unable to"
+   ]
+  },
+  {
+   "q": "Who painted the Mona Lisa?",
+   "tool": null,
+   "expect": [
+    "leonardo",
+    "da vinci"
+   ],
+   "avoid": [
+    "do not have information",
+    "don't have information",
+    "no information",
+    "cannot access",
+    "can't access",
+    "internet",
+    "not able to",
+    "unable to"
+   ]
+  },
+  {
+   "q": "Why is the sky blue?",
+   "tool": null,
+   "expect": [
+    "scatter",
+    "wavelength",
+    "blue light"
+   ],
+   "avoid": [
+    "do not have information",
+    "don't have information",
+    "no information",
+    "cannot access",
+    "can't access",
+    "internet",
+    "not able to",
+    "unable to"
+   ]
+  },
+  {
+   "q": "What's in the news today?",
+   "tool": null,
+   "expect": [
+    "internet",
+    "don't",
+    "can't",
+    "cannot",
+    "not",
+    "no access",
+    "unable"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "phase": "idle",
+    "detector_fps_median": null,
+    "detector_fps_min": null,
+    "inference_ms_median": 0,
+    "inference_p95_ms_median": 0,
+    "loop_p95_ms_median": 0,
+    "power_w_mean": 0.0,
+    "gpu_load_pct_mean": 0.0,
+    "tj_temp_c_max": 0
+  },
+  {
+    "phase": "llm",
+    "detector_fps_median": null,
+    "detector_fps_min": null,
+    "inference_ms_median": 0,
+    "inference_p95_ms_median": 0,
+    "loop_p95_ms_median": 0,
+    "power_w_mean": 0.0,
+    "gpu_load_pct_mean": 0.0,
+    "tj_temp_c_max": 0,
+    "llm_decode_tok_s_median": 27.2
+  },
+  {
+    "phase": "stt",
+    "detector_fps_median": null,
+    "detector_fps_min": null,
+    "inference_ms_median": 0,
+    "inference_p95_ms_median": 0,
+    "loop_p95_ms_median": 0,
+    "power_w_mean": 0.0,
+    "gpu_load_pct_mean": 0.0,
+    "tj_temp_c_max": 0,
+    "stt_ms_median_5s_clip": 496
+  },
+  {
+    "phase": "both",
+    "detector_fps_median": null,
+    "detector_fps_min": null,
+    "inference_ms_median": 0,
+    "inference_p95_ms_median": 0,
+    "loop_p95_ms_median": 0,
+    "power_w_mean": 0.0,
+    "gpu_load_pct_mean": 0.0,
+    "tj_temp_c_max": 0,
+    "llm_decode_tok_s_median": 14.4,
+    "stt_ms_median_5s_clip": 1004
+  },
+  {
+    "phase": "idle2",
+    "detector_fps_median": null,
+    "detector_fps_min": null,
+    "inference_ms_median": 0,
+    "inference_p95_ms_median": 0,
+    "loop_p95_ms_median": 0,
+    "power_w_mean": 0.0,
+    "gpu_load_pct_mean": 0.0,
+    "tj_temp_c_max": 0
+  }
+]

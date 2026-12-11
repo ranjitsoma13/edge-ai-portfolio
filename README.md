@@ -10,7 +10,7 @@ Each week is a self-contained folder with its code, measured results on real har
 | 1b | [Same detector on a Raspberry Pi 5](week1b-rpi/) | Hardware selection: CPU backends (PyTorch, ONNX Runtime, NCNN) and input size | Done: NCNN 12 FPS at full accuracy (Jetson FP16 is 5.3× faster); 49 FPS at 320 px for about 10 mAP points less |
 | 2 | [Live monitoring with MQTT, Prometheus and Grafana](week2-monitoring/) | Device telemetry, dashboards, alerts, watchdog and self-recovery | Done: no measurable FPS or power cost, about 550 MB RAM; a hung detector shows as offline in 17 s and recovers by itself in 47 s |
 | 3 | [Containers and signed OTA updates](week3-ota/) | Docker on Jetson, signed releases, health-checked rollback | Done: app updates download 10 kB, model updates 6 MB; crash, hang and slow releases roll back by themselves (12–75 s), tampered and replayed releases are refused, a killed update recovers |
-| 4 | Offline voice assistant | On-device speech-to-text → LLM → text-to-speech within 8 GB | Planned |
+| 4 | [Offline voice assistant](week4-voice/) | On-device wake word → speech-to-text → LLM with tools → text-to-speech, next to the detector in 8 GB | Done: 1.6 s from end of question to first audio; tool choice 100% (Gemma 4 E2B); detector holds 15 FPS while the voice models load the GPU; a personal wake-word verifier lifts detection from 35% to 85% at 1 m |
 | 5 | ROS 2 sensor fusion | Camera + IMU, real-time constraints | Planned |
 | 6 | Security hardening | SBOM, signed containers, threat model | Planned |
 
@@ -28,6 +28,7 @@ The weeks build on each other. The week 1 detector becomes the application that 
 - [Week 1 setup guide](docs/week1-setup-guide.md): from a new Jetson Orin Nano to the published benchmark results, step by step.
 - [Week 2 how to run](week2-monitoring/README.md#how-to-run): the monitoring stack on top of week 1.
 - [Week 3 how to run](week3-ota/README.md#how-to-run): container images, release signing and the update agent.
+- [Week 4 how to run](week4-voice/README.md#how-to-run): the voice assistant and its benchmarks.
 - [Troubleshooting](docs/troubleshooting.md): every problem hit while building this, with its fix.
 
 If you reproduce the results, on this board or another, open an issue with your `results.md` and JetPack version.

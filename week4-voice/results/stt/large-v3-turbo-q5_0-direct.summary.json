@@ -1,0 +1,11 @@
+{
+  "model": "large-v3-turbo-q5_0",
+  "set": "direct",
+  "utterances": 300,
+  "audio_minutes": 35.0,
+  "wer_pct": 2.03,
+  "latency_ms_median": 927,
+  "latency_ms_p90": 1072,
+  "latency_ms_median_clips_le_5s": 879,
+  "real_time_factor": 0.136
+}

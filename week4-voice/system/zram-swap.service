@@ -1,0 +1,18 @@
+# Compressed swap in RAM for the Jetson (lzo-rle: this Tegra kernel has no lz4) (JetPack normally ships nvzramconfig; this install has none).
+# Without any swap, memory pressure can only evict file pages, i.e. the code of the CUDA and
+# Python libraries the assistant is running, which then thrashes (load ~21, 24 s replies).
+# With zram, idle anonymous memory (Grafana, Prometheus, dockerd, idle server buffers) is
+# compressed instead. Install: sudo install -m644 zram-swap.service /etc/systemd/system/ &&
+#   sudo systemctl daemon-reload && sudo systemctl enable --now zram-swap
+[Unit]
+Description=Compressed RAM swap (zram, lzo-rle)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh -c 'modprobe zram && dev=$(zramctl --find --size 3G --algorithm lzo-rle) && mkswap "$dev" >/dev/null && swapon -p 100 "$dev" && echo "$dev" > /run/zram-swap.dev'
+ExecStop=/bin/sh -c 'dev=$(cat /run/zram-swap.dev) && swapoff "$dev" && zramctl --reset "$dev"'
+
+[Install]
+WantedBy=multi-user.target

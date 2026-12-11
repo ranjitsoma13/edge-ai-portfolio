@@ -1,0 +1,17 @@
+{
+  "model": "LiquidAI_LFM2.5-1.2B-Instruct-Q4_K_M",
+  "questions": 30,
+  "repeats": 2,
+  "tool_choice_pct": 68.3,
+  "tool_choice_needs_tool_pct": 56.8,
+  "no_tool_when_not_needed_pct": 100.0,
+  "grounded_pct": 65.0,
+  "speakable_pct": 98.3,
+  "first_sentence_ms_median": 566,
+  "first_sentence_ms_p90": 820,
+  "first_sentence_ms_tool_median": 586,
+  "first_sentence_ms_chat_median": 466,
+  "total_ms_median": 806,
+  "decode_tok_s_median": 62.9,
+  "reply_tokens_median": 33.5
+}

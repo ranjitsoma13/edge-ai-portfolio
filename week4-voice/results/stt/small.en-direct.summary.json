@@ -1,0 +1,11 @@
+{
+  "model": "small.en",
+  "set": "direct",
+  "utterances": 300,
+  "audio_minutes": 35.0,
+  "wer_pct": 3.09,
+  "latency_ms_median": 590,
+  "latency_ms_p90": 1049,
+  "latency_ms_median_clips_le_5s": 446,
+  "real_time_factor": 0.095
+}
