@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-DATA = Path("/home/soma/edge-ai-portfolio/datasets/coco-val/coco")
+DATA = Path.home() / "edge-ai-portfolio/datasets/coco-val/coco"
 
 
 def predict(args):

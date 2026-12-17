@@ -1,0 +1,171 @@
+# Builds the detector's container images on GitHub's arm64 runners, scans them, attaches
+# an SBOM and signs them with Sigstore "keyless" signing: no long-lived key exists; GitHub
+# vouches (OIDC) that this workflow, in this repository, on this branch, built the image.
+# Devices only run app images signed by exactly this identity (week3-ota/agent).
+#
+#   Actions -> images -> Run workflow: app_version (e.g. 1.5.0), rebuild_base (true when
+#   the base needs patches). A weekly run scans the newest app image and fails if fixable
+#   HIGH/CRITICAL vulnerabilities have appeared, which is the signal to rebuild the base.
+#
+# TensorRT engines are NOT built here (that needs the Jetson's GPU); the model image is
+# protected by its SHA-256 in the signed release manifest instead.
+name: images
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_version:
+        description: "App version label (e.g. 1.5.0)"
+        required: true
+      rebuild_base:
+        description: "Rebuild the base image (pulls OS security updates; ~700 MB download per device)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays: re-scan the newest app image against new vulnerability data
+
+permissions: {}            # nothing by default; the job asks for what it needs
+
+env:
+  REGISTRY: ghcr.io/ranjitsoma13
+  TRIVY_VERSION: "0.77.0"
+  COSIGN_VERSION: "3.1.7"
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write      # push images, signatures and attestations to GHCR
+      id-token: write      # request the OIDC token that keyless signing is based on
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install trivy and cosign (pinned versions, checksums verified)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bin" && cd "$RUNNER_TEMP"
+          base=https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}
+          curl -sSfLO "$base/trivy_${TRIVY_VERSION}_Linux-ARM64.tar.gz"
+          curl -sSfLO "$base/trivy_${TRIVY_VERSION}_checksums.txt"
+          grep " trivy_${TRIVY_VERSION}_Linux-ARM64.tar.gz$" "trivy_${TRIVY_VERSION}_checksums.txt" | sha256sum -c -
+          tar -xzf "trivy_${TRIVY_VERSION}_Linux-ARM64.tar.gz" -C bin trivy
+          base=https://github.com/sigstore/cosign/releases/download/v${COSIGN_VERSION}
+          curl -sSfLO "$base/cosign-linux-arm64"
+          curl -sSfLO "$base/cosign_checksums.txt"
+          grep " cosign-linux-arm64$" cosign_checksums.txt | sha256sum -c -
+          install -m755 cosign-linux-arm64 bin/cosign
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Log in to GHCR
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Base image (rebuild, or reuse the last CI-built one)
+        id: base
+        env:
+          REBUILD: ${{ inputs.rebuild_base }}
+        working-directory: week3-ota
+        run: |
+          set -euo pipefail
+          if [[ "$REBUILD" == "true" ]]; then
+            tag="$REGISTRY/edgedet-base:ci-${GITHUB_RUN_NUMBER}"
+            docker build --pull --no-cache -f docker/Dockerfile.base -t "$tag" docker/
+            digest=$(docker push "$tag" | awk '/digest: sha256:/ {print $3}' | tail -1)
+            ref="$REGISTRY/edgedet-base@$digest"
+            cosign sign --yes "$ref"
+            # Move the pointer only after the image exists and is signed (week 3, note 1).
+            docker buildx imagetools create -t "$REGISTRY/edgedet-base:ci-latest" "$ref"
+          else
+            digest=$(docker buildx imagetools inspect "$REGISTRY/edgedet-base:ci-latest" --format '{{.Manifest.Digest}}')
+            ref="$REGISTRY/edgedet-base@$digest"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: App image
+        id: app
+        env:
+          VERSION: ${{ inputs.app_version }}
+          BASE: ${{ steps.base.outputs.ref }}
+        working-directory: week3-ota
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "app_version must be X.Y.Z"; exit 1; }
+          tag="$REGISTRY/edgedet-app:$VERSION"
+          docker build -f docker/Dockerfile.app --build-arg BASE="$BASE" --build-arg APP_VERSION="$VERSION" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" -t "$tag" .
+          digest=$(docker push "$tag" | awk '/digest: sha256:/ {print $3}' | tail -1)
+          echo "ref=$REGISTRY/edgedet-app@$digest" >> "$GITHUB_OUTPUT"
+
+      - name: Vulnerability gate (fail on fixable HIGH/CRITICAL)
+        env:
+          REF: ${{ steps.app.outputs.ref }}
+        run: |
+          trivy image -q --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
+            --format table --exit-code 1 "$REF"
+
+      - name: SBOM, attestation and signature
+        env:
+          REF: ${{ steps.app.outputs.ref }}
+        run: |
+          set -euo pipefail
+          trivy image -q --format cyclonedx -o sbom.cdx.json "$REF"
+          trivy image -q --scanners vuln --format json -o vulns.json "$REF"
+          cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$REF"
+          cosign sign --yes "$REF"
+
+      - name: Summary
+        env:
+          BASE: ${{ steps.base.outputs.ref }}
+          APP: ${{ steps.app.outputs.ref }}
+        run: |
+          {
+            echo "### Signed images"
+            echo
+            echo "| | Reference |"
+            echo "|---|---|"
+            echo "| base | \`$BASE\` |"
+            echo "| app ${{ inputs.app_version }} | \`$APP\` |"
+            echo
+            echo "Release with: \`release/release.sh <seq> ${{ inputs.app_version }} <model> --app-ref $APP\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          printf 'REF %s\nREF %s\n' "$BASE" "$APP" > refs.txt
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: sbom-${{ inputs.app_version }}
+          path: |
+            refs.txt
+            sbom.cdx.json
+            vulns.json
+
+  weekly-scan:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Install trivy (checksum verified)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          base=https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}
+          curl -sSfLO "$base/trivy_${TRIVY_VERSION}_Linux-ARM64.tar.gz"
+          curl -sSfLO "$base/trivy_${TRIVY_VERSION}_checksums.txt"
+          grep " trivy_${TRIVY_VERSION}_Linux-ARM64.tar.gz$" "trivy_${TRIVY_VERSION}_checksums.txt" | sha256sum -c -
+          tar -xzf "trivy_${TRIVY_VERSION}_Linux-ARM64.tar.gz" trivy
+      - name: Log in to GHCR
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Scan the base the newest app images are built on
+        run: |
+          "$RUNNER_TEMP/trivy" image -q --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
+            --format table --exit-code 1 "$REGISTRY/edgedet-base:ci-latest"

@@ -5,7 +5,13 @@
   "poll_interval_s": 60,
   "run": {
     "source": "0",
-    "devices": ["/dev/video0"],
+    "devices": [
+      "/dev/video0"
+    ],
     "mounts": []
+  },
+  "image_signature": {
+    "cosign": "/opt/edge-ota/bin/cosign",
+    "identity_regexp": "^https://github\\.com/ranjitsoma13/edge-ai-portfolio/\\.github/workflows/images\\.yml@refs/heads/main$"
   }
 }

@@ -6,7 +6,13 @@
 # The GPU driver is NOT in the image: Docker's NVIDIA CDI support mounts the host's
 # driver libraries at run time (docker run --device nvidia.com/gpu=all), so the image
 # must match the host's JetPack release (here R39.2, TensorRT 11.4, CUDA 13).
-FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+#
+# Pinned by digest for reproducible builds, which also means no security fixes arrive
+# by themselves: week 6 found 4 HIGH and 124 fixable MEDIUM vulnerabilities in a base
+# built this way three weeks earlier. So every base build also runs `apt-get upgrade`,
+# and CI (.github/workflows/images.yml) rebuilds the base when its weekly scan finds
+# fixable HIGH/CRITICAL issues. Patching costs a base download (~700 MB) per device.
+FROM ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
 
 ARG L4T_RELEASE=r39.2
 ARG TRT_VERSION=11.4.1.31-1+cuda13.4
@@ -20,6 +26,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
  && chmod 644 /etc/apt/trusted.gpg.d/jetson-ota-public.asc \
  && echo "deb https://repo.download.nvidia.com/jetson/common ${L4T_RELEASE} main" > /etc/apt/sources.list.d/nvidia-l4t.list \
  && apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends \
       python3 python3-venv \
       libnvinfer11=${TRT_VERSION} python3-libnvinfer=${TRT_VERSION} \

@@ -19,6 +19,16 @@ sudo /opt/edge-ota/venv/bin/python -m pip install -q paho-mqtt==2.2.0
 sudo install -m 644 ../release/release_pub.pem /etc/edge-ota/release_pub.pem
 sudo install -m 644 "$cfg" /etc/edge-ota/config.json
 
+# Week 6: image signature checks need cosign (a checksum-verified copy from
+# github.com/sigstore/cosign releases; set COSIGN=/path/to/cosign if it isn't in ~/.local/bin).
+if grep -q '"image_signature": {' "$cfg"; then
+  cosign_bin=${COSIGN:-$HOME/.local/bin/cosign}
+  [[ -x $cosign_bin ]] || { echo "config requires image signatures but $cosign_bin is missing" >&2; exit 1; }
+  sudo install -d -m 755 /opt/edge-ota/bin
+  sudo install -m 755 "$cosign_bin" /opt/edge-ota/bin/cosign
+  /opt/edge-ota/bin/cosign version 2>/dev/null | grep -m1 GitVersion
+fi
+
 # The detector writes its health file here; it must exist (owned by the container's
 # UID 1000) before Docker restarts the container at boot, so systemd-tmpfiles creates it.
 echo "d /run/edge-detector 0755 1000 1000 -" | sudo tee /etc/tmpfiles.d/edge-detector.conf >/dev/null

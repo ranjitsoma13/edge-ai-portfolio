@@ -6,7 +6,9 @@ Every poll it:
   2. verifies the manifest's Ed25519 signature with the public key installed on the
      device, and checks it is meant for this device type, not expired, and newer
      than what runs now (no downgrades) and not a release that already failed here;
-  3. pulls the app and model images by digest, copies the engine out of the model
+  3. checks the app image's Sigstore signature: it must have been signed by the CI
+     workflow named in this device's config (week 6), with an SBOM attached; then
+     pulls the app and model images by digest, copies the engine out of the model
      image and checks its SHA-256 against the signed manifest;
   4. records "updating" on disk, stops the running container and starts the new one;
   5. health gate: the new container must report frames from the new version within
@@ -68,7 +70,15 @@ DEFAULTS = {
     "health": {"start_timeout_s": 180, "observe_s": 60, "min_fps_ratio": 0.8,
                "max_restarts": 1, "stale_s": 30, "max_attempts": 2},
     "mqtt": {"host": "localhost", "port": 1883},
+    # Week 6: app images must carry a Sigstore keyless signature from this identity
+    # (the CI workflow), plus a signed CycloneDX SBOM. The policy lives on the device,
+    # not in the manifest, so a release can't lower the bar for itself. null = off.
+    "image_signature": None,
 }
+
+SIGSTORE_ISSUER = "https://token.actions.githubusercontent.com"
+NETWORK_ERRORS = ("dial tcp", "no such host", "i/o timeout", "connection refused",
+                  "TLS handshake timeout", "context deadline exceeded", "503 Service Unavailable")
 
 
 # ---------------------------------------------------------------- helpers
@@ -334,6 +344,28 @@ class Agent:
             return cur["median_fps"]
         return None
 
+    def verify_image(self, ref):
+        """Check the app image's keyless signature and SBOM attestation (before pulling
+        gigabytes). Raises Rejected if either is missing or from another identity."""
+        pol = self.cfg.get("image_signature")
+        if not pol:
+            return None
+        t0 = time.time()
+        common = ["--certificate-identity-regexp", pol["identity_regexp"],
+                  "--certificate-oidc-issuer", pol.get("issuer", SIGSTORE_ISSUER)]
+        for what, cmd in (("signature", ["verify"]),
+                          ("SBOM attestation", ["verify-attestation", "--type", "cyclonedx"])):
+            r = subprocess.run([pol["cosign"], *cmd, *common, ref], capture_output=True,
+                               text=True, timeout=300)
+            if r.returncode != 0:
+                last = (r.stderr.strip().splitlines() or ["no output"])[-1]
+                if any(k in r.stderr for k in NETWORK_ERRORS):
+                    # Registry or Sigstore unreachable: not the release's fault, so
+                    # don't reject it; the next poll tries again.
+                    raise RuntimeError(f"could not check image {what}: {last[:200]}")
+                raise Rejected(f"image {what} not verified: {last[:200]}")
+        return round(time.time() - t0, 1)
+
     def prepare(self, m):
         """Download everything before touching the running release."""
         rel = {"sequence": m["sequence"], "version": m["version"],
@@ -343,6 +375,9 @@ class Agent:
         for ref in (rel["app_image"], rel["model_image"]):
             if "@sha256:" not in ref:
                 raise Rejected(f"{ref} is not pinned by digest")
+        secs = self.verify_image(rel["app_image"])
+        if secs is not None:
+            self.event("image_verified", sequence=m["sequence"], seconds=secs)
         docker("pull", "-q", rel["app_image"], timeout=1800)
         docker("pull", "-q", rel["model_image"], timeout=900)
         model_dir = self.state_dir / "models" / rel["engine_sha256"]

@@ -6,6 +6,12 @@
   "run": {
     "source": "/data/clip.mp4",
     "devices": [],
-    "mounts": ["/home/soma/edge-ai-portfolio/week2-monitoring/clip.mp4:/data/clip.mp4:ro"]
+    "mounts": [
+      "/home/soma/edge-ai-portfolio/week2-monitoring/clip.mp4:/data/clip.mp4:ro"
+    ]
+  },
+  "image_signature": {
+    "cosign": "/opt/edge-ota/bin/cosign",
+    "identity_regexp": "^https://github\\.com/ranjitsoma13/edge-ai-portfolio/\\.github/workflows/images\\.yml@refs/heads/main$"
   }
 }
