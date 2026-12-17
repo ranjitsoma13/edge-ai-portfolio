@@ -48,6 +48,7 @@ jobs:
       - name: Install trivy and cosign (pinned versions, checksums verified)
         run: |
           set -euo pipefail
+          trap 'echo "::error title=${GITHUB_JOB}::line $LINENO: $BASH_COMMAND"' ERR
           mkdir -p "$RUNNER_TEMP/bin" && cd "$RUNNER_TEMP"
           base=https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}
           curl -sSfLO "$base/trivy_${TRIVY_VERSION}_Linux-ARM64.tar.gz"
@@ -73,10 +74,12 @@ jobs:
         working-directory: week3-ota
         run: |
           set -euo pipefail
+          trap 'echo "::error title=${GITHUB_JOB}::line $LINENO: $BASH_COMMAND"' ERR
           if [[ "$REBUILD" == "true" ]]; then
             tag="$REGISTRY/edgedet-base:ci-${GITHUB_RUN_NUMBER}"
             docker build --pull --no-cache -f docker/Dockerfile.base -t "$tag" docker/
-            digest=$(docker push "$tag" | awk '/digest: sha256:/ {print $3}' | tail -1)
+            docker push -q "$tag"
+            digest=$(docker buildx imagetools inspect "$tag" --format '{{.Manifest.Digest}}')
             ref="$REGISTRY/edgedet-base@$digest"
             cosign sign --yes "$ref"
             # Move the pointer only after the image exists and is signed (week 3, note 1).
@@ -95,11 +98,17 @@ jobs:
         working-directory: week3-ota
         run: |
           set -euo pipefail
-          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "app_version must be X.Y.Z"; exit 1; }
+          trap 'echo "::error title=${GITHUB_JOB}::line $LINENO: $BASH_COMMAND"' ERR
+          VERSION=${VERSION#v}
+          echo "::notice::app_version='$VERSION' base='$BASE'"
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::app_version must be X.Y.Z, got '$VERSION'"; exit 1; }
+          [[ "$BASE" == *@sha256:* ]] || { echo "::error::no base image reference from the previous step"; exit 1; }
           tag="$REGISTRY/edgedet-app:$VERSION"
           docker build -f docker/Dockerfile.app --build-arg BASE="$BASE" --build-arg APP_VERSION="$VERSION" \
             --label org.opencontainers.image.revision="$GITHUB_SHA" -t "$tag" .
-          digest=$(docker push "$tag" | awk '/digest: sha256:/ {print $3}' | tail -1)
+          docker push -q "$tag"
+          digest=$(docker buildx imagetools inspect "$tag" --format '{{.Manifest.Digest}}')
+          echo "::notice::pushed $REGISTRY/edgedet-app@$digest"
           echo "ref=$REGISTRY/edgedet-app@$digest" >> "$GITHUB_OUTPUT"
 
       - name: Vulnerability gate (fail on fixable HIGH/CRITICAL)
@@ -107,13 +116,15 @@ jobs:
           REF: ${{ steps.app.outputs.ref }}
         run: |
           trivy image -q --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed \
-            --format table --exit-code 1 "$REF"
+            --format table --exit-code 1 "$REF" \
+            || { echo "::error::fixable HIGH/CRITICAL vulnerabilities in $REF (see the table in the log)"; exit 1; }
 
       - name: SBOM, attestation and signature
         env:
           REF: ${{ steps.app.outputs.ref }}
         run: |
           set -euo pipefail
+          trap 'echo "::error title=${GITHUB_JOB}::line $LINENO: $BASH_COMMAND"' ERR
           trivy image -q --format cyclonedx -o sbom.cdx.json "$REF"
           trivy image -q --scanners vuln --format json -o vulns.json "$REF"
           cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$REF"
@@ -155,6 +166,7 @@ jobs:
       - name: Install trivy (checksum verified)
         run: |
           set -euo pipefail
+          trap 'echo "::error title=${GITHUB_JOB}::line $LINENO: $BASH_COMMAND"' ERR
           cd "$RUNNER_TEMP"
           base=https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}
           curl -sSfLO "$base/trivy_${TRIVY_VERSION}_Linux-ARM64.tar.gz"

@@ -25,3 +25,6 @@ week4-voice/runs/
 week4-voice/*.jpg
 *.gguf
 *.pkl
+# Week 6: MQTT credentials (created by week6-security/device/setup_mqtt_auth.sh)
+week2-monitoring/stack/mosquitto/passwd
+week2-monitoring/stack/telegraf/mqtt.env

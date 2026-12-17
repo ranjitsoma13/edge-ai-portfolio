@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 
 from edgedet.camera import open_source
-from edgedet.telemetry import Publisher, TegraStats
+from edgedet.telemetry import Publisher, TegraStats, load_credentials
 from edgedet.yolo import Detector
 
 APP_VERSION = os.environ.get("APP_VERSION", "dev")
@@ -96,6 +96,8 @@ def main():
     ap.add_argument("--device-id", default=os.environ.get("DEVICE_ID", socket.gethostname()))
     ap.add_argument("--interval", type=float, default=1.0)
     ap.add_argument("--no-mqtt", action="store_true")
+    ap.add_argument("--mqtt-credentials", default=os.environ.get("MQTT_CREDENTIALS", "/run/secrets/mqtt"),
+                    help="JSON file with the MQTT username and password (used if it exists)")
     ap.add_argument("--health-file", default="/run/edgedet/health.json")
     ap.add_argument("--duration", type=float, default=0)
     args = ap.parse_args()
@@ -115,7 +117,8 @@ def main():
         det(blank)
 
     stats = TegraStats(interval_ms=int(args.interval * 1000))
-    pub = None if args.no_mqtt else Publisher(args.broker, args.port, args.device_id)
+    pub = None if args.no_mqtt else Publisher(args.broker, args.port, args.device_id,
+                                                   load_credentials(args.mqtt_credentials))
 
     running = True
 

@@ -5,6 +5,7 @@ the latest message of each. A tool call returns a short JSON summary; the model 
 it into a sentence. Stale data is reported as such rather than presented as current.
 """
 import json
+import os
 import threading
 import time
 from datetime import datetime
@@ -37,11 +38,16 @@ TOOLS = [
 
 
 class EdgeState:
-    def __init__(self, device="soma", host="127.0.0.1", port=1883):
+    def __init__(self, device="soma", host="127.0.0.1", port=1883,
+                 credentials=os.path.expanduser("~/.config/edge-voice/mqtt.json")):
         self.device = device
         self.latest = {}
         self.lock = threading.Lock()
         self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"voice-{device}")
+        if credentials and os.path.exists(credentials):   # week 6: broker logins
+            with open(credentials) as f:
+                c = json.load(f)
+            self.client.username_pw_set(c["username"], c["password"])
         self.client.on_connect = lambda c, u, f, rc, p: c.subscribe(f"edge/{device}/#")
         self.client.on_message = self._on_message
         self.client.connect_async(host, port)

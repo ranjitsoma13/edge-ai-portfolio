@@ -82,6 +82,19 @@ class TegraStats:
             self.proc.wait(timeout=5)
 
 
+def load_credentials(path):
+    """MQTT login from a JSON file {"username": ..., "password": ...}, or None if the
+    file doesn't exist (brokers without logins, e.g. weeks 2-3). On the device the file
+    is mounted read-only into the container, so the password is never in the image,
+    the command line or the environment."""
+    try:
+        with open(path) as f:
+            c = json.load(f)
+        return {"username": c["username"], "password": c["password"]}
+    except FileNotFoundError:
+        return None
+
+
 class Publisher:
     """MQTT publisher with an online/offline status message.
 
@@ -90,11 +103,13 @@ class Publisher:
     if the device disappears without disconnecting cleanly.
     """
 
-    def __init__(self, host, port, device):
+    def __init__(self, host, port, device, credentials=None):
         self.device = device
         self.status_topic = f"edge/{device}/status"
         self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"{device}-detector")
         self.client.will_set(self.status_topic, json.dumps({"online": 0}), qos=1, retain=True)
+        if credentials:  # week 6: the broker requires a login (see load_credentials)
+            self.client.username_pw_set(credentials["username"], credentials["password"])
         self.client.on_connect = self._on_connect
         self.client.reconnect_delay_set(min_delay=1, max_delay=30)
         self.client.connect_async(host, port, keepalive=10)

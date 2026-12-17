@@ -157,6 +157,10 @@ class Agent:
         self.mq = None
         if mqtt and cfg.get("mqtt"):
             self.mq = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"{cfg['device_id']}-ota")
+            cred = cfg["mqtt"].get("credentials_file")
+            if cred and Path(cred).exists():   # week 6: broker logins
+                c = json.loads(Path(cred).read_text())
+                self.mq.username_pw_set(c["username"], c["password"])
             self.mq.reconnect_delay_set(1, 30)
             self.mq.connect_async(cfg["mqtt"]["host"], cfg["mqtt"]["port"], keepalive=30)
             self.mq.loop_start()
