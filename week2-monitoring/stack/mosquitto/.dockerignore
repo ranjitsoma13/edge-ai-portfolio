@@ -1,0 +1,3 @@
+# Only the Dockerfile goes to the build: passwd (hashes) and acl stay out of image layers.
+*
+!Dockerfile

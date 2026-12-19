@@ -1,0 +1,24 @@
+# Who may publish and subscribe to what (week 6). Anything not listed is denied.
+# One device here ("soma"); a fleet would use per-device usernames and patterns.
+
+# The detector (week 3 container): its own telemetry, detections and status.
+user soma-detector
+topic write edge/soma/detector
+topic write edge/soma/detections
+topic write edge/soma/system
+topic write edge/soma/status
+topic write edge/soma/scene
+
+# The OTA update agent (week 3).
+user soma-ota
+topic write edge/soma/ota
+
+# The voice assistant (week 4): reads the device's data for its tools, publishes its own.
+user soma-voice
+topic read edge/soma/#
+topic write edge/soma/voice
+topic write edge/soma/voice_wake
+
+# Telegraf (week 2): reads everything for the dashboards, publishes nothing.
+user telegraf
+topic read edge/#

@@ -1,0 +1,132 @@
+{
+ "edgedet-app": {
+  "os": {
+   "Family": "ubuntu",
+   "Name": "24.04"
+  },
+  "components": 127,
+  "total": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 67,
+   "LOW": 8,
+   "UNKNOWN": 0
+  },
+  "fixable": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 11,
+   "LOW": 1,
+   "UNKNOWN": 0
+  },
+  "by_class": {
+   "lang-pkgs/LOW": 1,
+   "lang-pkgs/MEDIUM": 5,
+   "os-pkgs/LOW": 7,
+   "os-pkgs/MEDIUM": 62
+  }
+ },
+ "grafana": {
+  "os": {
+   "Family": "alpine",
+   "Name": "3.24.4"
+  },
+  "components": 705,
+  "total": {
+   "CRITICAL": 0,
+   "HIGH": 32,
+   "MEDIUM": 21,
+   "LOW": 13,
+   "UNKNOWN": 1
+  },
+  "fixable": {
+   "CRITICAL": 0,
+   "HIGH": 32,
+   "MEDIUM": 21,
+   "LOW": 13,
+   "UNKNOWN": 1
+  },
+  "by_class": {
+   "lang-pkgs/HIGH": 19,
+   "lang-pkgs/MEDIUM": 4,
+   "lang-pkgs/UNKNOWN": 1,
+   "os-pkgs/HIGH": 13,
+   "os-pkgs/LOW": 13,
+   "os-pkgs/MEDIUM": 17
+  }
+ },
+ "mosquitto": {
+  "os": {
+   "Family": "alpine",
+   "Name": "3.24.4"
+  },
+  "components": 21,
+  "total": {
+   "CRITICAL": 0,
+   "HIGH": 6,
+   "MEDIUM": 6,
+   "LOW": 3,
+   "UNKNOWN": 0
+  },
+  "fixable": {
+   "CRITICAL": 0,
+   "HIGH": 6,
+   "MEDIUM": 6,
+   "LOW": 3,
+   "UNKNOWN": 0
+  },
+  "by_class": {
+   "os-pkgs/HIGH": 6,
+   "os-pkgs/LOW": 3,
+   "os-pkgs/MEDIUM": 6
+  }
+ },
+ "prometheus": {
+  "os": {},
+  "components": 447,
+  "total": {
+   "CRITICAL": 0,
+   "HIGH": 16,
+   "MEDIUM": 0,
+   "LOW": 0,
+   "UNKNOWN": 0
+  },
+  "fixable": {
+   "CRITICAL": 0,
+   "HIGH": 16,
+   "MEDIUM": 0,
+   "LOW": 0,
+   "UNKNOWN": 0
+  },
+  "by_class": {
+   "lang-pkgs/HIGH": 16
+  }
+ },
+ "telegraf": {
+  "os": {
+   "Family": "alpine",
+   "Name": "3.23.8"
+  },
+  "components": 591,
+  "total": {
+   "CRITICAL": 0,
+   "HIGH": 15,
+   "MEDIUM": 17,
+   "LOW": 13,
+   "UNKNOWN": 0
+  },
+  "fixable": {
+   "CRITICAL": 0,
+   "HIGH": 15,
+   "MEDIUM": 17,
+   "LOW": 13,
+   "UNKNOWN": 0
+  },
+  "by_class": {
+   "lang-pkgs/HIGH": 2,
+   "os-pkgs/HIGH": 13,
+   "os-pkgs/LOW": 13,
+   "os-pkgs/MEDIUM": 17
+  }
+ }
+}

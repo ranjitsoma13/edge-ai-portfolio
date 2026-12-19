@@ -1,29 +1,35 @@
 # Monitoring backend: MQTT broker -> Telegraf -> Prometheus -> Grafana.
-# Only Grafana is reachable from the network; the broker and Prometheus listen on
-# the Jetson itself (127.0.0.1). Memory limits keep the stack from squeezing the
+# Nothing is reachable from the network: the broker, Prometheus and (since week 6)
+# Grafana listen on the Jetson itself (127.0.0.1). Open the dashboard through SSH:
+#   ssh -L 3000:localhost:3000 jetson   then http://localhost:3000
+# Week 6 also gives every MQTT client its own login and topic permissions. Memory limits keep the stack from squeezing the
 # detector, which shares the Jetson's 8 GB with the GPU.
 name: edge-monitoring
 
 services:
   mosquitto:
-    image: eclipse-mosquitto:2.0.23
+    image: edge/mosquitto:2.0.23-patched   # upstream image + Alpine updates (mosquitto/Dockerfile)
+    build: ./mosquitto
     restart: unless-stopped
     ports: ["127.0.0.1:1883:1883"]
     volumes:
       - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/acl.active:/mosquitto/config/acl:ro   # installed copy of mosquitto/acl (setup_mqtt_auth.sh)
+      - ./mosquitto/passwd:/mosquitto/config/passwd:ro    # created by week6-security/device/setup_mqtt_auth.sh
       - mosquitto-data:/mosquitto/data
     mem_limit: 64m
 
   telegraf:
-    image: telegraf:1.40.3
+    image: telegraf:1.41.0-alpine   # week 6: the Debian image had 2 critical / 121 high, Alpine 0 / 15
     restart: unless-stopped
     depends_on: [mosquitto]
+    env_file: [./telegraf/mqtt.env]   # MQTT_USERNAME / MQTT_PASSWORD, created by setup_mqtt_auth.sh
     volumes:
       - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
     mem_limit: 256m
 
   prometheus:
-    image: prom/prometheus:v3.15.1
+    image: prom/prometheus:v3.17.0
     restart: unless-stopped
     depends_on: [telegraf]
     ports: ["127.0.0.1:9090:9090"]
@@ -37,10 +43,10 @@ services:
     mem_limit: 384m
 
   grafana:
-    image: grafana/grafana:13.0.14
+    image: grafana/grafana:13.0.14   # week 6: kept; 13.0.15 scans 32 high, 13.4.0 scans 143 (13.0.14: 29)
     restart: unless-stopped
     depends_on: [prometheus]
-    ports: ["3000:3000"]
+    ports: ["127.0.0.1:3000:3000"]
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?run ./setup.sh first to create .env}

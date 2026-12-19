@@ -1,0 +1,139 @@
+{
+ "edgedet-app": {
+  "os": {
+   "Family": "ubuntu",
+   "Name": "24.04"
+  },
+  "components": 127,
+  "total": {
+   "CRITICAL": 0,
+   "HIGH": 4,
+   "MEDIUM": 178,
+   "LOW": 8,
+   "UNKNOWN": 0
+  },
+  "fixable": {
+   "CRITICAL": 0,
+   "HIGH": 4,
+   "MEDIUM": 124,
+   "LOW": 1,
+   "UNKNOWN": 0
+  },
+  "by_class": {
+   "lang-pkgs/LOW": 1,
+   "lang-pkgs/MEDIUM": 5,
+   "os-pkgs/HIGH": 4,
+   "os-pkgs/LOW": 7,
+   "os-pkgs/MEDIUM": 173
+  }
+ },
+ "grafana": {
+  "os": {
+   "Family": "alpine",
+   "Name": "3.24.4"
+  },
+  "components": 705,
+  "total": {
+   "CRITICAL": 0,
+   "HIGH": 29,
+   "MEDIUM": 18,
+   "LOW": 10,
+   "UNKNOWN": 1
+  },
+  "fixable": {
+   "CRITICAL": 0,
+   "HIGH": 29,
+   "MEDIUM": 18,
+   "LOW": 10,
+   "UNKNOWN": 1
+  },
+  "by_class": {
+   "lang-pkgs/HIGH": 19,
+   "lang-pkgs/MEDIUM": 4,
+   "lang-pkgs/UNKNOWN": 1,
+   "os-pkgs/HIGH": 10,
+   "os-pkgs/LOW": 10,
+   "os-pkgs/MEDIUM": 14
+  }
+ },
+ "mosquitto": {
+  "os": {
+   "Family": "alpine",
+   "Name": "3.24.4"
+  },
+  "components": 21,
+  "total": {
+   "CRITICAL": 0,
+   "HIGH": 10,
+   "MEDIUM": 14,
+   "LOW": 10,
+   "UNKNOWN": 0
+  },
+  "fixable": {
+   "CRITICAL": 0,
+   "HIGH": 10,
+   "MEDIUM": 14,
+   "LOW": 10,
+   "UNKNOWN": 0
+  },
+  "by_class": {
+   "os-pkgs/HIGH": 10,
+   "os-pkgs/LOW": 10,
+   "os-pkgs/MEDIUM": 14
+  }
+ },
+ "prometheus": {
+  "os": {},
+  "components": 441,
+  "total": {
+   "CRITICAL": 0,
+   "HIGH": 20,
+   "MEDIUM": 7,
+   "LOW": 0,
+   "UNKNOWN": 2
+  },
+  "fixable": {
+   "CRITICAL": 0,
+   "HIGH": 20,
+   "MEDIUM": 7,
+   "LOW": 0,
+   "UNKNOWN": 2
+  },
+  "by_class": {
+   "lang-pkgs/HIGH": 20,
+   "lang-pkgs/MEDIUM": 7,
+   "lang-pkgs/UNKNOWN": 2
+  }
+ },
+ "telegraf": {
+  "os": {
+   "Family": "debian",
+   "Name": "12.15"
+  },
+  "components": 695,
+  "total": {
+   "CRITICAL": 2,
+   "HIGH": 121,
+   "MEDIUM": 253,
+   "LOW": 227,
+   "UNKNOWN": 44
+  },
+  "fixable": {
+   "CRITICAL": 0,
+   "HIGH": 27,
+   "MEDIUM": 29,
+   "LOW": 10,
+   "UNKNOWN": 1
+  },
+  "by_class": {
+   "lang-pkgs/HIGH": 9,
+   "lang-pkgs/MEDIUM": 4,
+   "lang-pkgs/UNKNOWN": 1,
+   "os-pkgs/CRITICAL": 2,
+   "os-pkgs/HIGH": 112,
+   "os-pkgs/LOW": 227,
+   "os-pkgs/MEDIUM": 249,
+   "os-pkgs/UNKNOWN": 43
+  }
+ }
+}

@@ -63,7 +63,7 @@ flowchart LR
             PR --> GF[Grafana<br/>dashboard]
         end
     end
-    GF -->|:3000| PC[Browser on the LAN]
+    GF -->|:3000 via SSH tunnel| PC[Browser on the PC]
 ```
 
 **What's sent.** Four MQTT topics per device:
@@ -93,7 +93,9 @@ cd week2-monitoring
 ../.venv/bin/python make_clip.py                        # 200 held-out COCO images at 1280x720
 ../.venv/bin/python detect.py --source clip.mp4         # or --source 0 for the camera
 
-# 3. Open http://<jetson-hostname>.local:3000, user admin, password in stack/.env
+# 3. Open the dashboard. Since week 6 Grafana listens on the Jetson only: from your PC run
+#    ssh -L 3000:localhost:3000 <jetson>   then open http://localhost:3000 (user admin, password in stack/.env)
+#    Week 6 also needs MQTT logins first: ../week6-security/device/setup_mqtt_auth.sh
 
 # 4. Optional: run it as a service that starts at boot and restarts itself (needs sudo)
 ./install_service.sh 0                                  # camera 0, or a video file path

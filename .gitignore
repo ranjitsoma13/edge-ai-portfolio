@@ -28,3 +28,7 @@ week4-voice/*.jpg
 # Week 6: MQTT credentials (created by week6-security/device/setup_mqtt_auth.sh)
 week2-monitoring/stack/mosquitto/passwd
 week2-monitoring/stack/telegraf/mqtt.env
+week2-monitoring/stack/mosquitto/acl.active
+# Week 6 scan output: keep summaries and gzipped SBOMs; full reports regenerate with scan.sh
+week6-security/results/scan-*/*.vuln.json
+week6-security/results/scan-*/*.cdx.json

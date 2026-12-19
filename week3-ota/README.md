@@ -97,7 +97,7 @@ flowchart LR
 }
 ```
 
-**What the agent checks before it changes anything:** the Ed25519 signature over the exact bytes; the schema; that the release is for this device type; that it hasn't expired; that its sequence number is higher than the running release (no downgrades or replays) and isn't one that already failed here; that both images are pinned by digest, not by a tag; and, after copying the engine out of the model image, its SHA-256.
+**What the agent checks before it changes anything:** the Ed25519 signature over the exact bytes; the schema; that the release is for this device type; that it hasn't expired; that its sequence number is higher than the running release (no downgrades or replays) and isn't one that already failed here; that both images are pinned by digest, not by a tag; and, after copying the engine out of the model image, its SHA-256. Since [week 6](../week6-security/), also that the app image is signed by this repository's CI workflow and carries a signed SBOM (cosign keyless; the rule lives in the device config, not in the release).
 
 **The update itself:**
 
@@ -191,7 +191,7 @@ Moving the detector from the test clip to the camera (release 12, for week 4) wa
 - **A real update framework.** TUF or Uptane handle key rotation, threshold signatures, revocation and freeze attacks properly; this agent implements the core ideas (signed metadata, monotonic versions, expiry) in about 500 lines to show them.
 - **OS updates** with A/B partitions and automatic fallback, separate from application containers.
 - **Fleet reporting.** Each device already reports release, update state and failures over MQTT; centrally that becomes "which devices run which release" and rollback-rate alerts per release.
-- **CI.** Build images on a pipeline with an Orin runner instead of from the release script, and keep signing on a separate, offline or hardware-backed key (HSM, YubiKey).
+- **CI.** Done in [week 6](../week6-security/) for the app image: built on GitHub's arm64 runners and keyless-signed there; devices refuse anything else. Still to do: TensorRT engines need an Orin runner, so model images are still built on the Jetson, and the release key should move to hardware (HSM, YubiKey).
 
 ---
 

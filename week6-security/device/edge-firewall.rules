@@ -1,0 +1,29 @@
+# Host firewall for the Jetson (week 6), loaded with iptables-restore --noflush (IPv4)
+# and ip6tables-restore --noflush (IPv6) by apply_firewall.sh.
+# Why iptables and not nftables syntax: the Tegra kernel ships without nft_ct and
+# nft_limit, so nftables rules with "ct state" fail to load; the iptables matches
+# (xt_conntrack, xt_hashlimit) are there, the same ones Docker uses. iptables here is
+# iptables-nft, so these still end up as nf_tables rules.
+# Own chain, jumped to from INPUT: Docker's chains (FORWARD, nat) are left alone, and
+# this filters only traffic addressed to the host, not traffic Docker forwards.
+*filter
+:EDGE-INPUT - [0:0]
+-F EDGE-INPUT
+-A EDGE-INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A EDGE-INPUT -m conntrack --ctstate INVALID -j DROP
+-A EDGE-INPUT -i lo -j ACCEPT
+# Docker networks (the monitoring stack and the detector talking to the host)
+-A EDGE-INPUT -i docker0 -j ACCEPT
+-A EDGE-INPUT -i br-+ -j ACCEPT
+# Ping and (IPv6) neighbour discovery
+-A EDGE-INPUT -p @ICMP@ -j ACCEPT
+# SSH (key-only, see 10-edge-hardening.conf): at most 10 new connections a minute per source
+-A EDGE-INPUT -p tcp --dport 22 -m conntrack --ctstate NEW -m hashlimit --hashlimit-name ssh --hashlimit-mode srcip --hashlimit-upto 10/minute --hashlimit-burst 5 -j ACCEPT
+# mDNS, so the device is still found as soma.local
+-A EDGE-INPUT -p udp --dport 5353 -j ACCEPT
+# The USB device-mode link (a cable to a PC: recovery access): DHCP server and SSH
+-A EDGE-INPUT -i l4tbr0 -j ACCEPT
+-A EDGE-INPUT -i usb+ -j ACCEPT
+@DHCP@
+-A EDGE-INPUT -m comment --comment "edge-fw dropped" -j DROP
+COMMIT

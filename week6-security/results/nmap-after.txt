@@ -1,0 +1,10 @@
+# Nmap 7.98 scan initiated Thu Dec 17 22:44:20 2026 as: nmap -sT -p- -T4 -Pn -sV --version-light -oN week6-security/results/nmap-after.txt 192.168.68.92
+Nmap scan report for 192.168.68.92
+Host is up (0.0070s latency).
+Not shown: 65534 filtered tcp ports (no-response)
+PORT   STATE SERVICE    VERSION
+22/tcp open  tcpwrapped
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Fri Dec 18 01:44:57 2026 -- 1 IP address (1 host up) scanned in 10836.94 seconds
+soma@192.168.68.92: Permission denied (publickey).
